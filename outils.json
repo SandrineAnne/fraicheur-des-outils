@@ -31,9 +31,10 @@
   {
    "nom": "Assistant des secrétaires de mairie", "sert": "La fiche de chaque commune, pour un assistant IA", "depot": "Assistant-des-secretaires-de-mairies", "site": "https://sandrineanne.github.io/Assistant-des-secretaires-de-mairies/", "dossier": ".",
    "etiquettes": [
-    { "id": "fiches", "nom": "Fiches des communes et intercommunalités", "nature": "automatique", "date": { "fichier": "donnees/index.json", "json": "date" }, "delai": 40, "pourquoi": "Refaites par un robot entre le 3 et le 6 de chaque mois. Plus de 40 jours : le robot est en panne.", "lien": "https://github.com/SandrineAnne/Assistant-des-secretaires-de-mairies/blob/main/METTRE_A_JOUR.md" }
+    { "id": "fiches", "nom": "Fiches des communes et intercommunalités", "nature": "automatique", "date": { "fichier": "donnees/index.json", "json": "date" }, "delai": 40, "pourquoi": "Refaites par un robot entre le 3 et le 6 de chaque mois. Plus de 40 jours : le robot est en panne.", "lien": "https://github.com/SandrineAnne/Assistant-des-secretaires-de-mairies/blob/main/METTRE_A_JOUR.md" },
+    { "id": "textes", "nom": "Textes de loi cités", "nature": "droit", "date": { "fichier": "index.html", "motif": "Textes de loi vérifiés le (\\d{1,2}(?:er)? \\w+ \\d{4})" }, "delai": 365, "pourquoi": "Choix : une relecture par an. La date est affichée en bas de la page d'accueil.", "lien": "https://www.legifrance.gouv.fr/" }
    ],
-   "pages": [ { "page": "index.html", "avertit": { "etiquette": "fiches", "motif": "plus récente|pas à jour|à vérifier depuis" } }, { "page": "decouvrir.html" } ]
+   "pages": [ { "page": "index.html", "avertit": { "etiquette": "fiches", "motif": "n’ont pas été refaites depuis" } }, { "page": "decouvrir.html" } ]
   },
   {
    "nom": "Vivre dans le Pays Giennois", "sert": "Accueillir les nouveaux arrivants", "depot": "vivre-pays-giennois", "site": "https://sandrineanne.github.io/vivre-pays-giennois/", "dossier": "site",
