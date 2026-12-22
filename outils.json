@@ -1,0 +1,57 @@
+{
+ "proprietaire": "SandrineAnne",
+ "outils": [
+  {
+   "nom": "Achat juste", "sert": "Préparer et comparer les achats d'une commune", "depot": "achat-juste-et-dans-les-regles", "site": "https://sandrineanne.github.io/achat-juste-et-dans-les-regles/",
+   "preparer": ["python3", "build/assembler.py"], "dossier": "page",
+   "etiquettes": [
+    { "id": "seuils", "nom": "Seuils des marchés publics", "nature": "droit", "limite": { "fichier": "src/coeur/seuils.js", "motif": "Seuils valables jusqu'au : (\\d{4}-\\d{2}-\\d{2})" }, "pourquoi": "Dernier jour couvert par les textes cités dans l'outil. Au-delà, l'outil refuse de proposer une démarche.", "lien": "https://www.legifrance.gouv.fr/codes/id/LEGITEXT000037701019/" },
+    { "id": "textes", "nom": "Textes de loi recopiés", "nature": "droit", "date": { "fichier": "src/coeur/textes.js", "motif": "VERIFIE_LE = '(\\d{4}-\\d{2}-\\d{2})'" }, "delai": 365, "pourquoi": "Choix : une relecture complète par an, en décembre. Entre-temps, un robot compare chaque lundi avec les fichiers officiels.", "lien": "https://echanges.dila.gouv.fr/OPENDATA/LEGI/" },
+    { "id": "listes", "nom": "Listes : communes, achats publiés, avis, monuments", "nature": "automatique", "date": { "fichier": "src/referentiels/etat.json", "json": "date" }, "delai": 40, "pourquoi": "Refaites par un robot le 6 de chaque mois. Plus de 40 jours : le robot est en panne.", "lien": "https://www.data.gouv.fr/" },
+    { "id": "vacances", "nom": "Calendrier des vacances scolaires", "nature": "liste", "limite": { "fichier": "src/referentiels/etat.json", "json": "vacancesAu" }, "pourquoi": "Dernière date publiée pour la moitié au moins des académies.", "lien": "https://www.education.gouv.fr/calendrier-scolaire-100148" }
+   ],
+   "pages": [ { "page": "Achat-juste.html", "avertit": { "etiquette": "seuils", "motif": "date du|plus récente|a changé|dépassé" } } ]
+  },
+  {
+   "nom": "Du PLF 2027 au BP 2027", "sert": "Chiffrer l'effet du budget de l'État sur une collectivité", "depot": "Du-PLF-2027-au-BP-2027", "site": "https://sandrineanne.github.io/Du-PLF-2027-au-BP-2027/", "dossier": ".",
+   "etiquettes": [
+    { "id": "departements", "nom": "État des textes, départements", "nature": "droit", "date": { "fichier": "departements.html", "motif": "ETAT=\\{date:'(\\d{4}-\\d{2}-\\d{2})'" }, "delai": 10, "pourquoi": "Règle de l'outil : au-delà de 10 jours, il demande de vérifier avant de citer.", "lien": "https://www.conseil-constitutionnel.fr/" },
+    { "id": "communes", "nom": "État des textes, communes et intercommunalités", "nature": "droit", "date": { "fichier": "communes-intercommunalites.html", "motif": "ETAT_DATE='(\\d{4}-\\d{2}-\\d{2})'" }, "memes": [ { "fichier": "communes-intercommunalites.html", "motif": "état vérifié le (\\d{1,2}(?:er)? \\w+ \\d{4})" }, { "fichier": "departements.html", "motif": "ETAT=\\{date:'(\\d{4}-\\d{2}-\\d{2})'" } ], "delai": 10, "pourquoi": "Même règle que pour les départements.", "lien": "https://www.conseil-constitutionnel.fr/" }
+   ],
+   "pages": [ { "page": "index.html" }, { "page": "departements.html", "avertit": { "etiquette": "departements", "motif": "cet état a \\d+ jours" } }, { "page": "communes-intercommunalites.html", "avertit": { "etiquette": "communes", "motif": "l’état des textes a \\d+ jours" } } ]
+  },
+  {
+   "nom": "Analyse des besoins sociaux", "sert": "Le diagnostic social d'une commune, prêt à compléter", "depot": "Analyse-besoins-sociaux-autonome", "site": "https://sandrineanne.github.io/Analyse-besoins-sociaux-autonome/", "dossier": ".",
+   "etiquettes": [
+    { "id": "donnees", "nom": "Données publiques des communes", "nature": "annuel", "date": { "fichier": "index.html", "motif": "Données publiques préparées le (\\d{1,2}(?:er)? \\w+ \\d{4})" }, "delai": 456, "pourquoi": "Règle de l'outil : quinze mois. À refaire en septembre ou octobre, après la parution des revenus et du recensement.", "lien": "https://www.insee.fr/" },
+    { "id": "echeance", "nom": "Échéance légale affichée", "nature": "droit", "limite": { "fichier": "index.html", "motif": "avant le (\\d{1,2}(?:er)? \\w+ \\d{4})" }, "pourquoi": "Échéance du mandat ouvert en mars 2026. Une fois passée, la phrase d'accueil sera à réécrire.", "lien": "https://github.com/SandrineAnne/Analyse-besoins-sociaux-autonome" }
+   ],
+   "pages": [ { "page": "index.html", "avertit": { "etiquette": "donnees", "motif": "plus de quinze mois" } }, { "page": "departements/abs-45-loiret.html", "avertit": { "etiquette": "donnees", "motif": "date du \\d|ont \\d+ mois" } } ]
+  },
+  {
+   "nom": "Assistant des secrétaires de mairie", "sert": "La fiche de chaque commune, pour un assistant IA", "depot": "Assistant-des-secretaires-de-mairies", "site": "https://sandrineanne.github.io/Assistant-des-secretaires-de-mairies/", "dossier": ".",
+   "etiquettes": [
+    { "id": "fiches", "nom": "Fiches des communes et intercommunalités", "nature": "automatique", "date": { "fichier": "donnees/index.json", "json": "date" }, "delai": 40, "pourquoi": "Refaites par un robot entre le 3 et le 6 de chaque mois. Plus de 40 jours : le robot est en panne.", "lien": "https://github.com/SandrineAnne/Assistant-des-secretaires-de-mairies/blob/main/METTRE_A_JOUR.md" }
+   ],
+   "pages": [ { "page": "index.html", "avertit": { "etiquette": "fiches", "motif": "plus récente|pas à jour|à vérifier depuis" } }, { "page": "decouvrir.html" } ]
+  },
+  {
+   "nom": "Vivre dans le Pays Giennois", "sert": "Accueillir les nouveaux arrivants", "depot": "vivre-pays-giennois", "site": "https://sandrineanne.github.io/vivre-pays-giennois/", "dossier": "site",
+   "etiquettes": [ { "id": "sources", "nom": "La plus ancienne des sources du site", "nature": "automatique", "date": { "fichier": "site/etat.json", "json": "sources.*.maj" }, "delai": 4, "pourquoi": "Relues chaque jour par un robot. Choix : quatre jours de marge.", "lien": "https://github.com/SandrineAnne/vivre-pays-giennois/blob/main/GUIDE-GESTIONNAIRE.md" } ],
+   "pages": [ { "page": "index.html", "avertit": { "etiquette": "sources", "motif": "ne sont pas à jour" } } ]
+  },
+  {
+   "nom": "Vivre dans les Loges", "sert": "Accueillir les nouveaux arrivants", "depot": "vivre-dans-les-loges", "site": "https://sandrineanne.github.io/vivre-dans-les-loges/", "dossier": "site",
+   "etiquettes": [ { "id": "sources", "nom": "La plus ancienne des sources du site", "nature": "automatique", "date": { "fichier": "site/etat.json", "json": "sources.*.maj" }, "delai": 4, "pourquoi": "Relues chaque jour par un robot. Choix : quatre jours de marge.", "lien": "https://github.com/SandrineAnne/vivre-dans-les-loges" } ],
+   "pages": [ { "page": "index.html", "avertit": { "etiquette": "sources", "motif": "ne sont pas à jour" } } ]
+  },
+  {
+   "nom": "Cycle budgétaire", "sert": "Suivre l'exécution et préparer le budget suivant", "depot": "cycle-budgetaire", "site": "https://sandrineanne.github.io/cycle-budgetaire/", "dossier": ".",
+   "etiquettes": [ { "id": "m57", "nom": "Plan de comptes M57", "nature": "annuel", "limite": { "fichier": "README.md", "motif": "Plan de comptes M57 (\\d{4}) intégré" }, "pourquoi": "Un plan de comptes vaut pour un exercice. Les trois derniers arrêtés sont datés du 20 au 30 décembre.", "lien": "https://www.collectivites-locales.gouv.fr/gerer-les-finances-publiques-locales/budget/instructions-budgetaires-et-comptables/le-referentiel-m57/le-referentiel-budgetaire-et-comptable-m57" } ],
+   "pages": [ { "page": "index.html", "avertit": { "etiquette": "m57", "motif": "plus récente" } } ]
+  },
+  { "nom": "Vivre dans un territoire", "sert": "La méthode pour refaire le site ailleurs", "depot": "vivre-dans-un-territoire", "etiquettes": [], "pages": [] },
+  { "nom": "Construire une base Grist avec une IA", "sert": "La méthode et ses modèles", "depot": "Construire-base-Grist-avec-un-LLM", "etiquettes": [], "pages": [] },
+  { "nom": "Skills pour les collectivités", "sert": "Fabriquer et entretenir des outils", "depot": "skills-collectivites", "etiquettes": [], "pages": [] }
+ ]
+}

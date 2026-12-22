@@ -1,0 +1,65 @@
+# Chaque mardi : lit les dates dans tous les outils, ouvre leurs pages à des dates futures, refait la page de fraîcheur, prévient si quelque chose change.
+# Ne modifie jamais les autres dépôts : il en prend une copie en lecture.
+name: Contrôler la fraîcheur
+on:
+  schedule:
+    - cron: '37 4 * * 2'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['outils.json', 'controler.py', 'gabarit/**', '.github/workflows/controler.yml']
+permissions: {}
+concurrency:
+  group: fraicheur
+jobs:
+  controler:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: write   # garder le résultat de chaque semaine
+      issues: write     # prévenir quand quelque chose change
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - name: Préparer le navigateur
+        run: pip install --quiet playwright==1.63.0 && playwright install --with-deps chromium
+      - name: Essais
+        run: python3 tests/test_controler.py
+      - name: Prendre une copie des outils
+        run: python3 -c "import json;r=json.load(open('outils.json'));print('\n'.join(r['proprietaire']+'/'+o['depot'] for o in r['outils']))" | while read -r d; do git clone --quiet --depth 1 "https://github.com/$d.git" "$RUNNER_TEMP/copies/${d#*/}" || echo "Copie impossible - $d"; done
+      - name: Contrôler
+        id: controle
+        run: |
+          python3 controler.py "$RUNNER_TEMP/copies" | tee "$RUNNER_TEMP/sortie.txt"
+          cat bilan.md >> "$GITHUB_STEP_SUMMARY"
+          echo "etat=$(tail -1 "$RUNNER_TEMP/sortie.txt")" >> "$GITHUB_OUTPUT"
+      - name: Garder le résultat
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add etat.json bilan.md site
+          git diff --cached --quiet || { git commit --quiet -m "Contrôle du $(date +%d/%m/%Y)"; git push --quiet; }
+      - name: Prévenir si quelque chose a changé
+        if: steps.controle.outputs.etat == 'CHANGEMENT'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=$(gh issue list --state open --search 'in:title "Fraîcheur des outils"' --json number --jq '.[0].number // empty')
+          if [ -n "$n" ]; then gh issue comment "$n" --body-file bilan.md; else gh issue create --title 'Fraîcheur des outils : à regarder' --body-file bilan.md; fi
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.0
+        with:
+          path: site
+  publier:
+    needs: controler
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.page.outputs.page_url }}
+    steps:
+      - id: page
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

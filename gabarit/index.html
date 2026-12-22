@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Fraîcheur des outils</title>
+<meta name="description" content="Quelles données sont à jour, lesquelles sont à revoir, et quand.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 5h16l10 11-10 11H3z' fill='%231d6b4f'/%3E%3Ccircle cx='20' cy='16' r='2.6' fill='white'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(data:font/woff2;base64,@@POLICE@@) format('woff2')}
+:root{--encre:#15302a;--doux:#50665f;--fond:#eaf3ee;--blanc:#fff;--trait:#c6dad0;--vert:#1d6b4f;--jaune:#f2b81b;--jaune-t:#6a4a00;--jaune-f:#fff3cc;--rouge:#b3261e;--rouge-f:#fde7e4;--gris:#7a8a84}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fond);color:var(--encre);font:400 17px/1.55 Figtree,system-ui,sans-serif}
+a{color:var(--vert);text-underline-offset:3px}a:focus-visible,summary:focus-visible{outline:3px solid var(--jaune);outline-offset:3px;border-radius:4px}
+.l{max-width:1080px;margin:0 auto;padding:0 24px}
+header{padding:52px 0 30px}
+h1{font-size:clamp(34px,5.4vw,58px);line-height:1.04;letter-spacing:-.025em;margin:0 0 14px;font-weight:800;max-width:17ch;text-wrap:balance}
+header p{margin:0;max-width:62ch;color:var(--doux)}
+.vieux{background:var(--rouge-f);color:var(--rouge);padding:12px 16px;border-radius:10px;margin-top:18px;font-weight:600}
+h2{font-size:25px;letter-spacing:-.01em;margin:0 0 4px;font-weight:750}
+section{padding:30px 0}.sous{margin:0 0 20px;color:var(--doux);max-width:66ch}
+/* la corde à linge : une étiquette par date limite, posée à sa vraie place dans le temps */
+.corde{background:var(--blanc);border-radius:18px;padding:26px 28px 18px;overflow-x:auto}
+.axe{position:relative;min-width:820px}
+.mois{position:absolute;bottom:0;font-size:13px;color:var(--doux);transform:translateX(-50%);white-space:nowrap}
+.mois.pre{transform:none}
+.fil{position:absolute;left:0;right:0;bottom:27px;height:3px;background:var(--encre);border-radius:2px}
+.tige{position:absolute;bottom:29px;width:2px;background:var(--trait)}
+.et{position:absolute;display:block;width:288px;height:64px;z-index:1;padding:8px 26px 8px 13px;background:var(--c,var(--vert));color:var(--t,#fff);font-size:14px;line-height:1.28;clip-path:polygon(0 0,calc(100% - 17px) 0,100% 50%,calc(100% - 17px) 100%,0 100%);border-radius:7px 0 0 7px}
+.et b{display:block;font-weight:700}
+.jaune{--c:var(--jaune);--t:#2e2100}.rouge{--c:var(--rouge);--t:#fff}.vert{--c:var(--vert);--t:#fff}.gris{--c:var(--gris);--t:#fff}
+.outils{list-style:none;margin:0;padding:0;background:var(--blanc);border-radius:18px;overflow:hidden}
+.outils>li{display:grid;grid-template-columns:148px 1fr;gap:6px 26px;padding:24px 28px;border-top:1px solid var(--trait)}.outils>li:first-child{border-top:0}
+.tampon{justify-self:start;align-self:start;background:var(--c);color:var(--t);font-weight:700;font-size:14.5px;padding:5px 13px 6px;border-radius:7px;display:flex;gap:7px;align-items:center;white-space:nowrap}
+.tampon svg{width:15px;height:15px;flex:none}
+h3{margin:0;font-size:20px;font-weight:700}.sert{margin:0 0 10px;color:var(--doux);font-size:16px}
+dl{margin:0;display:grid;grid-template-columns:minmax(200px,1fr) minmax(190px,auto);gap:0 22px}
+dt,dd{margin:0;padding:7px 0;border-top:1px dashed var(--trait);font-size:16px}
+dd{text-align:right;font-weight:650;font-variant-numeric:tabular-nums}dd.jaune{color:var(--jaune-t)}dd.rouge{color:var(--rouge)}dd span{display:block;font-weight:400;font-size:14px;color:var(--doux)}
+dt small{display:block;font-size:14px;color:var(--doux);line-height:1.4;max-width:58ch}
+.pb{margin:12px 0 0;padding:11px 15px;border-radius:9px;background:var(--jaune-f);color:var(--jaune-t);font-size:15.5px}.pb.r{background:var(--rouge-f);color:var(--rouge)}.pb p{margin:0}
+.dat{margin:10px 0 0;font-size:14.5px;color:var(--doux)}
+details{background:var(--blanc);border-radius:18px;padding:18px 28px}summary{cursor:pointer;font-weight:700;font-size:18px}details p,details li{max-width:70ch}
+footer{padding:22px 0 60px;color:var(--doux);font-size:15px}
+@media(max-width:700px){.outils>li{grid-template-columns:1fr;padding:20px}.corde{display:none}.agenda{display:block!important}dl{grid-template-columns:1fr}dd{text-align:left;border:0;padding-top:0}header{padding-top:34px}details{padding:16px 20px}}
+.agenda{display:none;list-style:none;margin:0;padding:6px 20px;background:var(--blanc);border-radius:18px}.agenda li{padding:11px 0 11px 15px;border-left:7px solid var(--c);margin:10px 0}.agenda b{display:block}
+@media print{body{background:#fff}.corde{overflow:visible}}
+</style>
+</head>
+<body>
+<div class="l">
+<header><h1 id="titre"></h1><p id="quand"></p><p class="vieux" id="vieux" role="alert" hidden></p></header>
+<main>
+<section aria-labelledby="h-c"><h2 id="h-c">Ce qui expire, et quand</h2><p class="sous">Chaque étiquette est posée à sa date limite. Les données refaites toutes seules par un robot n’y figurent pas : elles sont dans la liste, plus bas.</p>
+<div class="corde" id="corde" tabindex="0" role="group" aria-label="Frise des dates limites"></div><ul class="agenda" id="agenda"></ul></section>
+<section aria-labelledby="h-o"><h2 id="h-o">Outil par outil</h2><p class="sous">Les dates sont lues dans les outils eux-mêmes, jamais recopiées à la main.</p><ul class="outils" id="outils"></ul></section>
+<section><details><summary>Comment ces couleurs sont décidées</summary>
+<p><b>Rouge</b> : une date limite est passée, une date est introuvable ou contradictoire, une page montre une erreur, ou un site ne répond pas.</p>
+<p><b>Jaune</b> : une date limite approche (90 jours avant pour le droit et les calendriers, 60 jours pour les données annuelles, moins quand le délai est court), ou un outil ne préviendrait pas quand ses données seront dépassées. Ces délais sont un choix, pas une règle officielle.</p>
+<p><b>Gris</b> : l’outil ne contient pas de donnée datée.</p>
+<p><b>Le voyage dans le temps.</b> Chaque semaine, un robot ouvre les pages en réglant l’horloge à aujourd’hui, puis dans trois mois, six mois, un an et deux ans. Il cherche les erreurs qui apparaîtraient et vérifie que l’outil prévient quand ses données sont dépassées.</p>
+<p><b>Ce que le vert ne dit pas.</b> Il porte sur les dates, pas sur l’exactitude d’un chiffre. Une loi peut aussi changer avant la date prévue.</p></details></section>
+</main>
+<footer>Page refaite chaque semaine, sans cookie ni mesure d’audience. <a href="https://github.com/SandrineAnne/fraicheur-des-outils">Le code et la méthode</a>. Accessibilité : non conforme (aucun audit réalisé).</footer>
+</div>
+<script type="application/json" id="etat">@@ETAT@@</script>
+<script>
+(function(){
+'use strict';
+const E=JSON.parse(document.getElementById('etat').textContent),J=864e5,$=i=>document.getElementById(i);
+const M=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+const n=new Date(),auj=Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()),t=s=>Date.parse(s+'T00:00:00Z');
+const fr=s=>{const d=new Date(t(s));return (d.getUTCDate()===1?'1er':d.getUTCDate())+' '+M[d.getUTCMonth()]+' '+d.getUTCFullYear()};
+const el=(q,a={},...k)=>{const e=document.createElement(q);for(const x in a)if(a[x]!=null)x==='text'?e.textContent=a[x]:e.setAttribute(x,a[x]);e.append(...k.filter(x=>x!=null));return e};
+const RANG={gris:0,vert:0,jaune:1,rouge:2};
+// Entre deux passages du robot, les dates limites écrites continuent de compter. Les données refaites par un robot gardent leur dernier état constaté.
+const maintenant=e=>{if(!e.limite||e.nature==='automatique'||e.anomalie)return e.etat;const r=(t(e.limite)-auj)/J;return r<0?'rouge':r<e.alerte?'jaune':'vert'};
+const O=E.outils.map(o=>{const ets=o.etiquettes.map(e=>({...e,etat:maintenant(e)})),x=[...ets.map(e=>e.etat),o.etat];return {...o,etiquettes:ets,etat:x.reduce((a,b)=>RANG[b]>RANG[a]?b:a,ets.length?'vert':o.etat)}});
+const nb=c=>O.filter(o=>o.etat===c).length,r=nb('rouge'),j=nb('jaune'),s=(k,a,b)=>k+' '+(k>1?b:a);
+$('titre').textContent=r?s(r,'outil est à traiter','outils sont à traiter'):j?s(j,'outil est à revoir bientôt','outils sont à revoir bientôt'):'Tout est à jour';
+$('quand').textContent=O.length+' outils contrôlés le '+fr(E.jour)+'. '+[nb('vert')?nb('vert')+' à jour':'',r&&j?j+' à revoir bientôt':'',nb('gris')?nb('gris')+' sans donnée datée':''].filter(Boolean).join(', ')+'.';
+const age=Math.round((auj-t(E.jour))/J);if(age>10){$('vieux').textContent='Le dernier contrôle a '+age+' jours : le robot ne passe plus. Les couleurs ci-dessous ne sont plus sûres.';$('vieux').hidden=false}
+// — frise —
+const L=O.flatMap(o=>o.etiquettes.filter(e=>e.limite&&e.nature!=='automatique').map(e=>({...e,outil:o.nom}))).sort((a,b)=>a.limite<b.limite?-1:1);
+const g=[];for(const e of L){const d=g[g.length-1];if(d&&d.limite===e.limite&&d.outil===e.outil){d.noms.push(e.nom);if(RANG[e.etat]>RANG[d.etat])d.etat=e.etat}else g.push({...e,noms:[e.nom]})}
+const court=x=>x.noms.length>1?x.noms.length+' données':x.nom;
+if(g.length){const a=Math.min(auj,t(g[0].limite)),z=t(g[g.length-1].limite)+40*J,W=1024,X=v=>(v-a)/(z-a)*(W-292),axe=el('div',{class:'axe'}),fins=[];
+ axe.append(el('div',{class:'fil'}),el('span',{class:'mois pre',style:'left:0;font-weight:700',text:'Aujourd’hui'}));
+ for(const e of g){const x=Math.max(0,X(t(e.limite)));let k=0;while(fins[k]>x)k++;fins[k]=x+298;const b=40+k*72;
+  axe.append(el('div',{class:'tige',style:`left:${x}px;height:${b-20}px`}),el('div',{class:'et '+e.etat,style:`left:${x}px;bottom:${b}px`},el('b',{text:fr(e.limite)}),e.outil+'\u00a0: '+court(e).replace(/^./,c=>/^[A-Z]\d/.test(court(e))?c:c.toLowerCase())))}
+ for(let d=new Date(a),y=d.getUTCFullYear(),m=(Math.floor(d.getUTCMonth()/3)+1)*3;Date.UTC(y,m,1)<z;m+=3){const v=Date.UTC(y,m,1),q=new Date(v);if(X(v)>110)axe.append(el('span',{class:'mois',style:`left:${X(v)}px`,text:M[q.getUTCMonth()].replace('janvier','janv.').replace('octobre','oct.').replace('juillet','juil.')+' '+q.getUTCFullYear()}))}
+ axe.style.height=40+fins.length*72+4+'px';$('corde').append(axe);
+ g.forEach(e=>$('agenda').append(el('li',{class:e.etat},el('b',{text:fr(e.limite)}),e.outil+'\u00a0: '+court(e))))}
+// — liste —
+const MOT={vert:'À jour',jaune:'À revoir',rouge:'À traiter',gris:'Sans date'},P={vert:'M2 8.5l4 4 8-9',jaune:'M8 2v7.5M8 13.4v.2',rouge:'M3 3l10 10M13 3L3 13',gris:'M3 8h10'};
+const svg=c=>{const S='http://www.w3.org/2000/svg',e=document.createElementNS(S,'svg'),q=document.createElementNS(S,'path');e.setAttribute('viewBox','0 0 16 16');e.setAttribute('aria-hidden','true');q.setAttribute('d',P[c]);for(const [k,v] of [['fill','none'],['stroke','currentColor'],['stroke-width','2.6'],['stroke-linecap','round'],['stroke-linejoin','round']])q.setAttribute(k,v);e.append(q);return e};
+const reste=e=>{const k=Math.round((t(e.limite)-auj)/J);return k<0?'dépassé depuis '+(-k)+(k<-1?' jours':' jour'):k===0?'dernier jour':k<60?'encore '+k+(k>1?' jours':' jour'):'encore '+Math.floor(k/30.44)+' mois'};
+[...O].sort((a,b)=>RANG[b.etat]-RANG[a.etat]||(a.etat==='gris')-(b.etat==='gris')).forEach(o=>{
+ const d=el('dl');o.etiquettes.forEach(e=>d.append(el('dt',{},el('a',{href:e.lien,rel:'noopener',text:e.nom}),el('small',{text:e.pourquoi})),
+  e.anomalie?el('dd',{class:'rouge',text:'date introuvable'}):e.nature==='automatique'?el('dd',{class:e.etat},'refait le '+fr(e.date),el('span',{text:e.etat==='rouge'?'le robot est en retard':'mise à jour automatique'})):el('dd',{class:e.etat},'jusqu’au '+fr(e.limite),el('span',{text:reste(e)}))));
+ const grave=o.problemes.some(x=>!x.includes('avertissement'));
+ $('outils').append(el('li',{},el('span',{class:'tampon '+o.etat},svg(o.etat),MOT[o.etat]),el('div',{},el('h3',{},el('a',{href:o.site||'https://github.com/'+'SandrineAnne/'+o.depot,text:o.nom})),el('p',{class:'sert',text:o.sert}),o.etiquettes.length?d:null,o.problemes.length?el('div',{class:'pb'+(grave?' r':'')},...o.problemes.map(x=>el('p',{text:x}))):null,o.modifie?el('p',{class:'dat',text:'Dernière modification du dépôt : '+fr(o.modifie)}):null)))});
+})();
+</script>
+</body>
+</html>
