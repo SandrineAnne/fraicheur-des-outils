@@ -385,6 +385,17 @@
      "limite": "2027-01-31",
      "alerte": 0,
      "etat": "vert"
+    },
+    {
+     "id": "textes",
+     "nom": "Textes de loi cités",
+     "nature": "droit",
+     "pourquoi": "Choix : une relecture par an. La date est affichée en bas de la page d'accueil.",
+     "lien": "https://www.legifrance.gouv.fr/",
+     "date": "2026-12-22",
+     "limite": "2027-12-22",
+     "alerte": 90,
+     "etat": "vert"
     }
    ],
    "pages": [
