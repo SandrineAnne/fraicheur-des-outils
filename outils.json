@@ -62,6 +62,13 @@
    "pages": [ { "page": "index.html", "avertit": { "etiquette": "tarifs", "motif": "ont pu changer" } }, { "page": "a-jour/index.html", "avertit": { "etiquette": "tarifs", "motif": "ont pu changer" } }, { "page": "centre/index.html", "avertit": { "etiquette": "regles", "motif": "Dépassé" } } ]
   },
   {
+   "nom": "Planning 1607", "sert": "Répartir les heures d'une équipe sur l'année", "depot": "gerer-des-plannings-annualises", "site": "https://sandrineanne.github.io/gerer-des-plannings-annualises/", "dossier": ".",
+   "etiquettes": [
+    { "id": "textes", "nom": "Règles du temps de travail et leurs textes", "nature": "droit", "date": { "fichier": "src/coeur/regles.js", "motif": "TEXTES_LUS_LE = '(\\d{4}-\\d{2}-\\d{2})'" }, "memes": [ { "fichier": "REGLES.md", "motif": "relus sur Légifrance le \\*\\*(\\d{1,2}(?:er)? \\w+ \\d{4})" }, { "fichier": "index.html", "motif": "TEXTES_LUS_LE ?= ?[\"'](\\d{4}-\\d{2}-\\d{2})" } ], "delai": 365, "pourquoi": "Règle de l'outil : une relecture par an. Passé ce délai, il le dit sur chaque écran.", "lien": "https://github.com/SandrineAnne/gerer-des-plannings-annualises/blob/main/REGLES.md" }
+   ],
+   "pages": [ { "page": "index.html", "avertit": { "etiquette": "textes", "motif": "n’ont pas été relus depuis" } } ]
+  },
+  {
    "nom": "Les clés de la salle", "sert": "Réserver, louer et suivre les salles communales", "depot": "les-cles-de-la-salle", "site": "https://sandrineanne.github.io/les-cles-de-la-salle/",
    "preparer": ["bash", "-c", "python3 robot/loiret.py && python3 assembler.py"], "dossier": "dist",
    "etiquettes": [
