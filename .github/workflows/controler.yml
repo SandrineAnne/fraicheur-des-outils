@@ -1,9 +1,9 @@
-# Chaque mardi : lit les dates dans tous les outils, ouvre leurs pages à des dates futures, refait la page de fraîcheur, prévient si quelque chose change.
+# Chaque jour : lit les dates dans tous les outils, ouvre leurs pages à des dates futures, refait la page de fraîcheur, prévient si quelque chose change.
 # Ne modifie jamais les autres dépôts : il en prend une copie en lecture.
 name: Contrôler la fraîcheur
 on:
   schedule:
-    - cron: '37 4 * * 2'
+    - cron: '37 4 * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     permissions:
-      contents: write   # garder le résultat de chaque semaine
+      contents: write   # garder le résultat de chaque jour
       issues: write     # prévenir quand quelque chose change
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

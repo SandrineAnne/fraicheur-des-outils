@@ -51,8 +51,18 @@
    "etiquettes": [ { "id": "m57", "nom": "Plan de comptes M57", "nature": "annuel", "limite": { "fichier": "README.md", "motif": "Plan de comptes M57 (\\d{4}) intégré" }, "pourquoi": "Un plan de comptes vaut pour un exercice. Les trois derniers arrêtés sont datés du 20 au 30 décembre.", "lien": "https://www.collectivites-locales.gouv.fr/gerer-les-finances-publiques-locales/budget/instructions-budgetaires-et-comptables/le-referentiel-m57/le-referentiel-budgetaire-et-comptable-m57" } ],
    "pages": [ { "page": "index.html", "avertit": { "etiquette": "m57", "motif": "plus récente" } } ]
   },
+  {
+   "nom": "RH en commune", "sert": "Répondre à une question de personnel en mairie", "depot": "rh-en-commune", "site": "https://sandrineanne.github.io/rh-en-commune/", "dossier": ".",
+   "etiquettes": [
+    { "id": "regles", "nom": "Règles de personnel et fiches officielles", "nature": "droit", "date": { "fichier": "source/src/donnees/textes.json", "json": "lu" }, "delai": 62, "pourquoi": "Règle de l'outil : à revoir après 31 jours, dépassé après 62. Un robot reprend chaque nuit ce que le centre a signé, il ne relit pas les lois à sa place.", "lien": "https://github.com/SandrineAnne/rh-en-commune" },
+    { "id": "offres", "nom": "Offres d'emploi des communes", "nature": "liste", "date": { "fichier": "offres.json", "json": "jusqu" }, "delai": 124, "pourquoi": "Dernière offre du relevé du ministère. Règle de l'outil : à revoir après 62 jours, dépassé après 124. Le robot reprend le relevé suivant dès sa parution.", "lien": "https://www.data.gouv.fr/" },
+    { "id": "seances", "nom": "Calendrier des séances du centre de gestion", "nature": "annuel", "limite": { "fichier": "index.html", "motif": "id: 'dates'[^\\n]{0,400}?fin: '(\\d{4}-\\d{2}-\\d{2})'" }, "pourquoi": "Dernière séance connue. Les suivantes sont à relever quand le centre les publie.", "lien": "https://www.cdg45.fr/" },
+    { "id": "tarifs", "nom": "Tarifs du centre de gestion", "nature": "annuel", "limite": { "fichier": "index.html", "motif": "id: 'services'[^\\n]{0,400}?fin: '(\\d{4}-\\d{2}-\\d{2})'" }, "pourquoi": "Les tarifs intégrés valent pour l'année 2027.", "lien": "https://www.cdg45.fr/" }
+   ],
+   "pages": [ { "page": "index.html", "avertit": { "etiquette": "tarifs", "motif": "ont pu changer" } }, { "page": "a-jour/index.html", "avertit": { "etiquette": "tarifs", "motif": "ont pu changer" } }, { "page": "centre/index.html", "avertit": { "etiquette": "regles", "motif": "Dépassé" } } ]
+  },
   { "nom": "Vivre dans un territoire", "sert": "La méthode pour refaire le site ailleurs", "depot": "vivre-dans-un-territoire", "etiquettes": [], "pages": [] },
   { "nom": "Construire une base Grist avec une IA", "sert": "La méthode et ses modèles", "depot": "Construire-base-Grist-avec-un-LLM", "etiquettes": [], "pages": [] },
-  { "nom": "Skills pour les collectivités", "sert": "Fabriquer et entretenir des outils", "depot": "skills-collectivites", "etiquettes": [], "pages": [] }
+  { "nom": "Skills pour les collectivités", "sert": "Fabriquer et entretenir des outils", "depot": "fabriquer-et-maintenir-ses-outils", "etiquettes": [], "pages": [] }
  ]
 }

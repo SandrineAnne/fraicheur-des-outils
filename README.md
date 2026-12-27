@@ -14,7 +14,7 @@
 | **2. Voyager dans le temps** | Il ouvre chaque page en réglant l'horloge à aujourd'hui, puis à 3 mois, 6 mois, 1 an et 2 ans. | Une panne prévue pour avril se voit dès décembre. |
 | **3. Prévenir** | Il refait la page et ouvre un signalement si quelque chose a changé. | Personne n'a à y penser. |
 
-Il passe chaque mardi matin. Il ne modifie jamais les autres dépôts : il en prend une copie en lecture.
+Il passe chaque jour. Il ne modifie jamais les autres dépôts : il en prend une copie en lecture.
 
 ![Chaque outil avec son état, ses dates et ce qui est à regarder](images/outils.webp)
 
@@ -64,6 +64,6 @@ python3 controler.py <dossier contenant les copies des dépôts>
 
 - Le robot cherche les avertissements sur l'écran d'ouverture, pas dans tous les parcours.
 - Une donnée absente de `outils.json` n'est pas surveillée.
-- Si le robot s'arrête, la page le dit au bout de dix jours.
+- Si le robot s'arrête, la page le dit au bout de trois jours.
 
 Code sous licence [EUPL 1.2](LICENSE). Police Figtree sous [licence OFL](gabarit/LICENCE-Figtree.txt).

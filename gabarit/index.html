@@ -59,10 +59,10 @@ footer{padding:22px 0 60px;color:var(--doux);font-size:15px}
 <p><b>Rouge</b> : une date limite est passée, une date est introuvable ou contradictoire, une page montre une erreur, ou un site ne répond pas.</p>
 <p><b>Jaune</b> : une date limite approche (90 jours avant pour le droit et les calendriers, 60 jours pour les données annuelles, moins quand le délai est court), ou un outil ne préviendrait pas quand ses données seront dépassées. Ces délais sont un choix, pas une règle officielle.</p>
 <p><b>Gris</b> : l’outil ne contient pas de donnée datée.</p>
-<p><b>Le voyage dans le temps.</b> Chaque semaine, un robot ouvre les pages en réglant l’horloge à aujourd’hui, puis dans trois mois, six mois, un an et deux ans. Il cherche les erreurs qui apparaîtraient et vérifie que l’outil prévient quand ses données sont dépassées.</p>
+<p><b>Le voyage dans le temps.</b> Chaque jour, un robot ouvre les pages en réglant l’horloge à aujourd’hui, puis dans trois mois, six mois, un an et deux ans. Il cherche les erreurs qui apparaîtraient et vérifie que l’outil prévient quand ses données sont dépassées.</p>
 <p><b>Ce que le vert ne dit pas.</b> Il porte sur les dates, pas sur l’exactitude d’un chiffre. Une loi peut aussi changer avant la date prévue.</p></details></section>
 </main>
-<footer>Page refaite chaque semaine, sans cookie ni mesure d’audience. <a href="https://github.com/SandrineAnne/fraicheur-des-outils">Le code et la méthode</a>. Accessibilité : non conforme (aucun audit réalisé).</footer>
+<footer>Page refaite chaque jour, sans cookie ni mesure d’audience. <a href="https://github.com/SandrineAnne/fraicheur-des-outils">Le code et la méthode</a>. Accessibilité : non conforme (aucun audit réalisé).</footer>
 </div>
 <script type="application/json" id="etat">@@ETAT@@</script>
 <script>
@@ -80,7 +80,7 @@ const O=E.outils.map(o=>{const ets=o.etiquettes.map(e=>({...e,etat:maintenant(e)
 const nb=c=>O.filter(o=>o.etat===c).length,r=nb('rouge'),j=nb('jaune'),s=(k,a,b)=>k+' '+(k>1?b:a);
 $('titre').textContent=r?s(r,'outil est à traiter','outils sont à traiter'):j?s(j,'outil est à revoir bientôt','outils sont à revoir bientôt'):'Tout est à jour';
 $('quand').textContent=O.length+' outils contrôlés le '+fr(E.jour)+'. '+[nb('vert')?nb('vert')+' à jour':'',r&&j?j+' à revoir bientôt':'',nb('gris')?nb('gris')+' sans donnée datée':''].filter(Boolean).join(', ')+'.';
-const age=Math.round((auj-t(E.jour))/J);if(age>10){$('vieux').textContent='Le dernier contrôle a '+age+' jours : le robot ne passe plus. Les couleurs ci-dessous ne sont plus sûres.';$('vieux').hidden=false}
+const age=Math.round((auj-t(E.jour))/J);if(age>3){$('vieux').textContent='Le dernier contrôle a '+age+' jours : le robot ne passe plus. Les couleurs ci-dessous ne sont plus sûres.';$('vieux').hidden=false}
 // — frise —
 const L=O.flatMap(o=>o.etiquettes.filter(e=>e.limite&&e.nature!=='automatique').map(e=>({...e,outil:o.nom}))).sort((a,b)=>a.limite<b.limite?-1:1);
 const g=[];for(const e of L){const d=g[g.length-1];if(d&&d.limite===e.limite&&d.outil===e.outil){d.noms.push(e.nom);if(RANG[e.etat]>RANG[d.etat])d.etat=e.etat}else g.push({...e,noms:[e.nom]})}
