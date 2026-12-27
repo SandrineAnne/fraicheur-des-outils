@@ -1,4 +1,4 @@
-# Chaque jour : lit les dates dans tous les outils, ouvre leurs pages à des dates futures, refait la page de fraîcheur, prévient si quelque chose change.
+# Chaque jour : lit les dates dans tous les outils, ouvre leurs pages à des dates futures, refait la page de fraîcheur, prévient quand il y a quelque chose à regarder.
 # Ne modifie jamais les autres dépôts : il en prend une copie en lecture.
 name: Contrôler la fraîcheur
 on:
@@ -42,12 +42,15 @@ jobs:
           git add etat.json bilan.md site
           git diff --cached --quiet || { git commit --quiet -m "Contrôle du $(date +%d/%m/%Y)"; git push --quiet; }
       - name: Prévenir si quelque chose a changé
-        if: steps.controle.outputs.etat == 'CHANGEMENT'
         env:
           GH_TOKEN: ${{ github.token }}
+          ETAT: ${{ steps.controle.outputs.etat }}
         run: |
           n=$(gh issue list --state open --search 'in:title "Fraîcheur des outils"' --json number --jq '.[0].number // empty')
-          if [ -n "$n" ]; then gh issue comment "$n" --body-file bilan.md; else gh issue create --title 'Fraîcheur des outils : à regarder' --body-file bilan.md; fi
+          if ! grep -qE '🟡|🔴' bilan.md; then   # tout est au vert : aucune alerte, et celle qui restait se ferme
+            if [ -n "$n" ]; then gh issue close "$n" --comment 'Tout est de nouveau à jour.'; fi
+          elif [ -z "$n" ]; then gh issue create --title 'Fraîcheur des outils : à regarder' --body-file bilan.md
+          elif [ "$ETAT" = 'CHANGEMENT' ]; then gh issue comment "$n" --body-file bilan.md; fi
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.0
         with:
           path: site

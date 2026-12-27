@@ -12,7 +12,7 @@
 |---|---|---|
 | **1. Lire l'étiquette** | Il lit la date écrite **dans** chaque outil. | Une date recopiée à la main finit par mentir. |
 | **2. Voyager dans le temps** | Il ouvre chaque page en réglant l'horloge à aujourd'hui, puis à 3 mois, 6 mois, 1 an et 2 ans. | Une panne prévue pour avril se voit dès décembre. |
-| **3. Prévenir** | Il refait la page et ouvre un signalement si quelque chose a changé. | Personne n'a à y penser. |
+| **3. Prévenir** | Il refait la page et ouvre un signalement s'il y a quelque chose à regarder. Il le ferme quand tout est revenu au vert. | Personne n'a à y penser. |
 
 Il passe chaque jour. Il ne modifie jamais les autres dépôts : il en prend une copie en lecture.
 
