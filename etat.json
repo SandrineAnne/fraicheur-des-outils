@@ -1,5 +1,5 @@
 {
- "jour": "2026-12-22",
+ "jour": "2026-12-27",
  "outils": [
   {
    "nom": "Achat juste",
@@ -7,7 +7,7 @@
    "depot": "achat-juste-et-dans-les-regles",
    "site": "https://sandrineanne.github.io/achat-juste-et-dans-les-regles/",
    "problemes": [],
-   "modifie": "2026-12-22",
+   "modifie": "2026-12-24",
    "etiquettes": [
     {
      "id": "seuils",
@@ -25,8 +25,8 @@
      "nature": "droit",
      "pourquoi": "Choix : une relecture complète par an, en décembre. Entre-temps, un robot compare chaque lundi avec les fichiers officiels.",
      "lien": "https://echanges.dila.gouv.fr/OPENDATA/LEGI/",
-     "date": "2026-12-22",
-     "limite": "2027-12-22",
+     "date": "2026-12-23",
+     "limite": "2027-12-23",
      "alerte": 90,
      "etat": "vert"
     },
@@ -57,35 +57,35 @@
      "page": "Achat-juste.html",
      "passages": [
       {
-       "jour": "2026-12-22",
+       "jour": "2026-12-27",
        "erreurs": [],
        "prevenu": true,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2027-03-23",
+       "jour": "2027-03-28",
        "erreurs": [],
        "prevenu": true,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2027-06-22",
+       "jour": "2027-06-27",
        "erreurs": [],
        "prevenu": true,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2027-12-22",
+       "jour": "2027-12-27",
        "erreurs": [],
        "prevenu": true,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2028-12-21",
+       "jour": "2028-12-26",
        "erreurs": [],
        "prevenu": true,
        "perime": true,
@@ -102,7 +102,7 @@
    "depot": "Du-PLF-2027-au-BP-2027",
    "site": "https://sandrineanne.github.io/Du-PLF-2027-au-BP-2027/",
    "problemes": [],
-   "modifie": "2026-12-22",
+   "modifie": "2026-12-24",
    "etiquettes": [
     {
      "id": "departements",
@@ -132,35 +132,35 @@
      "page": "index.html",
      "passages": [
       {
-       "jour": "2026-12-22",
+       "jour": "2026-12-27",
        "erreurs": [],
        "prevenu": false,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2027-03-23",
+       "jour": "2027-03-28",
        "erreurs": [],
        "prevenu": false,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2027-06-22",
+       "jour": "2027-06-27",
        "erreurs": [],
        "prevenu": false,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2027-12-22",
+       "jour": "2027-12-27",
        "erreurs": [],
        "prevenu": false,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2028-12-21",
+       "jour": "2028-12-26",
        "erreurs": [],
        "prevenu": false,
        "perime": false,
@@ -172,35 +172,35 @@
      "page": "departements.html",
      "passages": [
       {
-       "jour": "2026-12-22",
+       "jour": "2026-12-27",
        "erreurs": [],
        "prevenu": false,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2027-03-23",
+       "jour": "2027-03-28",
        "erreurs": [],
        "prevenu": true,
        "perime": true,
        "muet": false
       },
       {
-       "jour": "2027-06-22",
+       "jour": "2027-06-27",
        "erreurs": [],
        "prevenu": true,
        "perime": true,
        "muet": false
       },
       {
-       "jour": "2027-12-22",
+       "jour": "2027-12-27",
        "erreurs": [],
        "prevenu": true,
        "perime": true,
        "muet": false
       },
       {
-       "jour": "2028-12-21",
+       "jour": "2028-12-26",
        "erreurs": [],
        "prevenu": true,
        "perime": true,
@@ -212,35 +212,35 @@
      "page": "communes-intercommunalites.html",
      "passages": [
       {
-       "jour": "2026-12-22",
+       "jour": "2026-12-27",
        "erreurs": [],
        "prevenu": false,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2027-03-23",
+       "jour": "2027-03-28",
        "erreurs": [],
        "prevenu": true,
        "perime": true,
        "muet": false
       },
       {
-       "jour": "2027-06-22",
+       "jour": "2027-06-27",
        "erreurs": [],
        "prevenu": true,
        "perime": true,
        "muet": false
       },
       {
-       "jour": "2027-12-22",
+       "jour": "2027-12-27",
        "erreurs": [],
        "prevenu": true,
        "perime": true,
        "muet": false
       },
       {
-       "jour": "2028-12-21",
+       "jour": "2028-12-26",
        "erreurs": [],
        "prevenu": true,
        "perime": true,
@@ -257,7 +257,7 @@
    "depot": "Analyse-besoins-sociaux-autonome",
    "site": "https://sandrineanne.github.io/Analyse-besoins-sociaux-autonome/",
    "problemes": [],
-   "modifie": "2026-12-22",
+   "modifie": "2026-12-24",
    "etiquettes": [
     {
      "id": "donnees",
@@ -286,35 +286,35 @@
      "page": "index.html",
      "passages": [
       {
-       "jour": "2026-12-22",
+       "jour": "2026-12-27",
        "erreurs": [],
        "prevenu": false,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2027-03-23",
+       "jour": "2027-03-28",
        "erreurs": [],
        "prevenu": false,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2027-06-22",
+       "jour": "2027-06-27",
        "erreurs": [],
        "prevenu": false,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2027-12-22",
+       "jour": "2027-12-27",
        "erreurs": [],
        "prevenu": false,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2028-12-21",
+       "jour": "2028-12-26",
        "erreurs": [],
        "prevenu": true,
        "perime": true,
@@ -326,35 +326,35 @@
      "page": "departements/abs-45-loiret.html",
      "passages": [
       {
-       "jour": "2026-12-22",
+       "jour": "2026-12-27",
        "erreurs": [],
        "prevenu": false,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2027-03-23",
+       "jour": "2027-03-28",
        "erreurs": [],
        "prevenu": false,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2027-06-22",
+       "jour": "2027-06-27",
        "erreurs": [],
        "prevenu": false,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2027-12-22",
+       "jour": "2027-12-27",
        "erreurs": [],
        "prevenu": false,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2028-12-21",
+       "jour": "2028-12-26",
        "erreurs": [],
        "prevenu": true,
        "perime": true,
@@ -370,10 +370,8 @@
    "sert": "La fiche de chaque commune, pour un assistant IA",
    "depot": "Assistant-des-secretaires-de-mairies",
    "site": "https://sandrineanne.github.io/Assistant-des-secretaires-de-mairies/",
-   "problemes": [
-    "index.html : ouverte à la date du 23 mars 2027, données dépassées sans avertissement."
-   ],
-   "modifie": "2026-12-22",
+   "problemes": [],
+   "modifie": "2026-12-24",
    "etiquettes": [
     {
      "id": "fiches",
@@ -403,39 +401,39 @@
      "page": "index.html",
      "passages": [
       {
-       "jour": "2026-12-22",
+       "jour": "2026-12-27",
        "erreurs": [],
        "prevenu": false,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2027-03-23",
+       "jour": "2027-03-28",
        "erreurs": [],
-       "prevenu": false,
+       "prevenu": true,
        "perime": true,
-       "muet": true
+       "muet": false
       },
       {
-       "jour": "2027-06-22",
+       "jour": "2027-06-27",
        "erreurs": [],
-       "prevenu": false,
+       "prevenu": true,
        "perime": true,
-       "muet": true
+       "muet": false
       },
       {
-       "jour": "2027-12-22",
+       "jour": "2027-12-27",
        "erreurs": [],
-       "prevenu": false,
+       "prevenu": true,
        "perime": true,
-       "muet": true
+       "muet": false
       },
       {
-       "jour": "2028-12-21",
+       "jour": "2028-12-26",
        "erreurs": [],
-       "prevenu": false,
+       "prevenu": true,
        "perime": true,
-       "muet": true
+       "muet": false
       }
      ]
     },
@@ -443,35 +441,35 @@
      "page": "decouvrir.html",
      "passages": [
       {
-       "jour": "2026-12-22",
+       "jour": "2026-12-27",
        "erreurs": [],
        "prevenu": false,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2027-03-23",
+       "jour": "2027-03-28",
        "erreurs": [],
        "prevenu": false,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2027-06-22",
+       "jour": "2027-06-27",
        "erreurs": [],
        "prevenu": false,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2027-12-22",
+       "jour": "2027-12-27",
        "erreurs": [],
        "prevenu": false,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2028-12-21",
+       "jour": "2028-12-26",
        "erreurs": [],
        "prevenu": false,
        "perime": false,
@@ -480,7 +478,7 @@
      ]
     }
    ],
-   "etat": "jaune"
+   "etat": "vert"
   },
   {
    "nom": "Vivre dans le Pays Giennois",
@@ -488,7 +486,7 @@
    "depot": "vivre-pays-giennois",
    "site": "https://sandrineanne.github.io/vivre-pays-giennois/",
    "problemes": [],
-   "modifie": "2026-12-22",
+   "modifie": "2026-12-27",
    "etiquettes": [
     {
      "id": "sources",
@@ -496,8 +494,8 @@
      "nature": "automatique",
      "pourquoi": "Relues chaque jour par un robot. Choix : quatre jours de marge.",
      "lien": "https://github.com/SandrineAnne/vivre-pays-giennois/blob/main/GUIDE-GESTIONNAIRE.md",
-     "date": "2026-12-22",
-     "limite": "2026-12-26",
+     "date": "2026-12-27",
+     "limite": "2026-12-31",
      "alerte": 0,
      "etat": "vert"
     }
@@ -507,35 +505,35 @@
      "page": "index.html",
      "passages": [
       {
-       "jour": "2026-12-22",
+       "jour": "2026-12-27",
        "erreurs": [],
        "prevenu": false,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2027-03-23",
+       "jour": "2027-03-28",
        "erreurs": [],
        "prevenu": true,
        "perime": true,
        "muet": false
       },
       {
-       "jour": "2027-06-22",
+       "jour": "2027-06-27",
        "erreurs": [],
        "prevenu": true,
        "perime": true,
        "muet": false
       },
       {
-       "jour": "2027-12-22",
+       "jour": "2027-12-27",
        "erreurs": [],
        "prevenu": true,
        "perime": true,
        "muet": false
       },
       {
-       "jour": "2028-12-21",
+       "jour": "2028-12-26",
        "erreurs": [],
        "prevenu": true,
        "perime": true,
@@ -552,7 +550,7 @@
    "depot": "vivre-dans-les-loges",
    "site": "https://sandrineanne.github.io/vivre-dans-les-loges/",
    "problemes": [],
-   "modifie": "2026-12-22",
+   "modifie": "2026-12-27",
    "etiquettes": [
     {
      "id": "sources",
@@ -560,8 +558,8 @@
      "nature": "automatique",
      "pourquoi": "Relues chaque jour par un robot. Choix : quatre jours de marge.",
      "lien": "https://github.com/SandrineAnne/vivre-dans-les-loges",
-     "date": "2026-12-22",
-     "limite": "2026-12-26",
+     "date": "2026-12-27",
+     "limite": "2026-12-31",
      "alerte": 0,
      "etat": "vert"
     }
@@ -571,35 +569,35 @@
      "page": "index.html",
      "passages": [
       {
-       "jour": "2026-12-22",
+       "jour": "2026-12-27",
        "erreurs": [],
        "prevenu": false,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2027-03-23",
+       "jour": "2027-03-28",
        "erreurs": [],
        "prevenu": true,
        "perime": true,
        "muet": false
       },
       {
-       "jour": "2027-06-22",
+       "jour": "2027-06-27",
        "erreurs": [],
        "prevenu": true,
        "perime": true,
        "muet": false
       },
       {
-       "jour": "2027-12-22",
+       "jour": "2027-12-27",
        "erreurs": [],
        "prevenu": true,
        "perime": true,
        "muet": false
       },
       {
-       "jour": "2028-12-21",
+       "jour": "2028-12-26",
        "erreurs": [],
        "prevenu": true,
        "perime": true,
@@ -615,10 +613,8 @@
    "sert": "Suivre l'exécution et préparer le budget suivant",
    "depot": "cycle-budgetaire",
    "site": "https://sandrineanne.github.io/cycle-budgetaire/",
-   "problemes": [
-    "index.html : ouverte à la date du 23 mars 2027, données dépassées sans avertissement."
-   ],
-   "modifie": "2026-12-06",
+   "problemes": [],
+   "modifie": "2026-12-24",
    "etiquettes": [
     {
      "id": "m57",
@@ -626,9 +622,9 @@
      "nature": "annuel",
      "pourquoi": "Un plan de comptes vaut pour un exercice. Les trois derniers arrêtés sont datés du 20 au 30 décembre.",
      "lien": "https://www.collectivites-locales.gouv.fr/gerer-les-finances-publiques-locales/budget/instructions-budgetaires-et-comptables/le-referentiel-m57/le-referentiel-budgetaire-et-comptable-m57",
-     "limite": "2026-12-31",
+     "limite": "2027-12-31",
      "alerte": 60,
-     "etat": "jaune"
+     "etat": "vert"
     }
    ],
    "pages": [
@@ -636,35 +632,35 @@
      "page": "index.html",
      "passages": [
       {
-       "jour": "2026-12-22",
+       "jour": "2026-12-27",
        "erreurs": [],
        "prevenu": false,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2027-03-23",
+       "jour": "2027-03-28",
        "erreurs": [],
        "prevenu": false,
-       "perime": true,
-       "muet": true
-      },
-      {
-       "jour": "2027-06-22",
-       "erreurs": [],
-       "prevenu": true,
-       "perime": true,
+       "perime": false,
        "muet": false
       },
       {
-       "jour": "2027-12-22",
+       "jour": "2027-06-27",
        "erreurs": [],
        "prevenu": true,
-       "perime": true,
+       "perime": false,
        "muet": false
       },
       {
-       "jour": "2028-12-21",
+       "jour": "2027-12-27",
+       "erreurs": [],
+       "prevenu": true,
+       "perime": false,
+       "muet": false
+      },
+      {
+       "jour": "2028-12-26",
        "erreurs": [],
        "prevenu": true,
        "perime": true,
@@ -673,7 +669,182 @@
      ]
     }
    ],
-   "etat": "jaune"
+   "etat": "vert"
+  },
+  {
+   "nom": "RH en commune",
+   "sert": "Répondre à une question de personnel en mairie",
+   "depot": "rh-en-commune",
+   "site": "https://sandrineanne.github.io/rh-en-commune/",
+   "problemes": [],
+   "modifie": "2026-12-27",
+   "etiquettes": [
+    {
+     "id": "regles",
+     "nom": "Règles de personnel et fiches officielles",
+     "nature": "droit",
+     "pourquoi": "Règle de l'outil : à revoir après 31 jours, dépassé après 62. Un robot reprend chaque nuit ce que le centre a signé, il ne relit pas les lois à sa place.",
+     "lien": "https://github.com/SandrineAnne/rh-en-commune",
+     "date": "2026-12-25",
+     "limite": "2027-02-25",
+     "alerte": 20,
+     "etat": "vert"
+    },
+    {
+     "id": "offres",
+     "nom": "Offres d'emploi des communes",
+     "nature": "liste",
+     "pourquoi": "Dernière offre du relevé du ministère. Règle de l'outil : à revoir après 62 jours, dépassé après 124. Le robot reprend le relevé suivant dès sa parution.",
+     "lien": "https://www.data.gouv.fr/",
+     "date": "2026-11-20",
+     "limite": "2027-03-24",
+     "alerte": 41,
+     "etat": "vert"
+    },
+    {
+     "id": "seances",
+     "nom": "Calendrier des séances du centre de gestion",
+     "nature": "annuel",
+     "pourquoi": "Dernière séance connue. Les suivantes sont à relever quand le centre les publie.",
+     "lien": "https://www.cdg45.fr/",
+     "limite": "2027-09-23",
+     "alerte": 60,
+     "etat": "vert"
+    },
+    {
+     "id": "tarifs",
+     "nom": "Tarifs du centre de gestion",
+     "nature": "annuel",
+     "pourquoi": "Les tarifs intégrés valent pour l'année 2027.",
+     "lien": "https://www.cdg45.fr/",
+     "limite": "2027-12-31",
+     "alerte": 60,
+     "etat": "vert"
+    }
+   ],
+   "pages": [
+    {
+     "page": "index.html",
+     "passages": [
+      {
+       "jour": "2026-12-27",
+       "erreurs": [],
+       "prevenu": false,
+       "perime": false,
+       "muet": false
+      },
+      {
+       "jour": "2027-03-28",
+       "erreurs": [],
+       "prevenu": false,
+       "perime": false,
+       "muet": false
+      },
+      {
+       "jour": "2027-06-27",
+       "erreurs": [],
+       "prevenu": false,
+       "perime": false,
+       "muet": false
+      },
+      {
+       "jour": "2027-12-27",
+       "erreurs": [],
+       "prevenu": true,
+       "perime": false,
+       "muet": false
+      },
+      {
+       "jour": "2028-12-26",
+       "erreurs": [],
+       "prevenu": true,
+       "perime": true,
+       "muet": false
+      }
+     ]
+    },
+    {
+     "page": "a-jour/index.html",
+     "passages": [
+      {
+       "jour": "2026-12-27",
+       "erreurs": [],
+       "prevenu": false,
+       "perime": false,
+       "muet": false
+      },
+      {
+       "jour": "2027-03-28",
+       "erreurs": [],
+       "prevenu": false,
+       "perime": false,
+       "muet": false
+      },
+      {
+       "jour": "2027-06-27",
+       "erreurs": [],
+       "prevenu": false,
+       "perime": false,
+       "muet": false
+      },
+      {
+       "jour": "2027-12-27",
+       "erreurs": [],
+       "prevenu": true,
+       "perime": false,
+       "muet": false
+      },
+      {
+       "jour": "2028-12-26",
+       "erreurs": [],
+       "prevenu": true,
+       "perime": true,
+       "muet": false
+      }
+     ]
+    },
+    {
+     "page": "centre/index.html",
+     "passages": [
+      {
+       "jour": "2026-12-27",
+       "erreurs": [],
+       "prevenu": false,
+       "perime": false,
+       "muet": false
+      },
+      {
+       "jour": "2027-03-28",
+       "erreurs": [],
+       "prevenu": true,
+       "perime": true,
+       "muet": false
+      },
+      {
+       "jour": "2027-06-27",
+       "erreurs": [],
+       "prevenu": true,
+       "perime": true,
+       "muet": false
+      },
+      {
+       "jour": "2027-12-27",
+       "erreurs": [],
+       "prevenu": true,
+       "perime": true,
+       "muet": false
+      },
+      {
+       "jour": "2028-12-26",
+       "erreurs": [],
+       "prevenu": true,
+       "perime": true,
+       "muet": false
+      }
+     ]
+    }
+   ],
+   "etat": "vert"
   },
   {
    "nom": "Vivre dans un territoire",
@@ -681,7 +852,7 @@
    "depot": "vivre-dans-un-territoire",
    "site": "",
    "problemes": [],
-   "modifie": "2026-12-22",
+   "modifie": "2026-12-24",
    "etiquettes": [],
    "pages": [],
    "etat": "gris"
@@ -692,7 +863,7 @@
    "depot": "Construire-base-Grist-avec-un-LLM",
    "site": "",
    "problemes": [],
-   "modifie": "2026-12-15",
+   "modifie": "2026-12-27",
    "etiquettes": [],
    "pages": [],
    "etat": "gris"
@@ -700,10 +871,10 @@
   {
    "nom": "Skills pour les collectivités",
    "sert": "Fabriquer et entretenir des outils",
-   "depot": "skills-collectivites",
+   "depot": "fabriquer-et-maintenir-ses-outils",
    "site": "",
    "problemes": [],
-   "modifie": "2026-12-22",
+   "modifie": "2026-12-24",
    "etiquettes": [],
    "pages": [],
    "etat": "gris"
