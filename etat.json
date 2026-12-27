@@ -1034,9 +1034,21 @@
    "site": "",
    "problemes": [],
    "modifie": "2026-12-27",
-   "etiquettes": [],
+   "etiquettes": [
+    {
+     "id": "temps",
+     "nom": "Règles du temps de travail, base « Planning en temps annualisé »",
+     "nature": "droit",
+     "pourquoi": "Règle de la base : une relecture par an. Les mêmes textes que Planning 1607 : relire les deux ensemble. Passé ce délai, « Entretenir la base » le dit aussi.",
+     "lien": "https://github.com/SandrineAnne/Construire-base-Grist-avec-un-LLM/tree/main/bases/planning-annualise",
+     "date": "2026-12-27",
+     "limite": "2027-12-27",
+     "alerte": 90,
+     "etat": "vert"
+    }
+   ],
    "pages": [],
-   "etat": "gris"
+   "etat": "vert"
   },
   {
    "nom": "Skills pour les collectivités",

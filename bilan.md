@@ -13,7 +13,7 @@
 | Planning 1607 | 🟢 À jour | 27 décembre 2027 : Règles du temps de travail et leurs textes |
 | Les clés de la salle | 🟢 À jour | 25 avril 2027 : Dates des élections |
 | Vivre dans un territoire | ⚪ Sans donnée datée | aucune |
-| Construire une base Grist avec une IA | ⚪ Sans donnée datée | aucune |
+| Construire une base Grist avec une IA | 🟢 À jour | 27 décembre 2027 : Règles du temps de travail, base « Planning en temps annualisé » |
 | Skills pour les collectivités | ⚪ Sans donnée datée | aucune |
 
 ### À regarder
