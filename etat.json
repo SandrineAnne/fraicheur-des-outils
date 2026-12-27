@@ -847,6 +847,70 @@
    "etat": "vert"
   },
   {
+   "nom": "Planning 1607",
+   "sert": "Répartir les heures d'une équipe sur l'année",
+   "depot": "gerer-des-plannings-annualises",
+   "site": "https://sandrineanne.github.io/gerer-des-plannings-annualises/",
+   "problemes": [],
+   "modifie": "2026-12-27",
+   "etiquettes": [
+    {
+     "id": "textes",
+     "nom": "Règles du temps de travail et leurs textes",
+     "nature": "droit",
+     "pourquoi": "Règle de l'outil : une relecture par an. Passé ce délai, il le dit sur chaque écran.",
+     "lien": "https://github.com/SandrineAnne/gerer-des-plannings-annualises/blob/main/REGLES.md",
+     "date": "2026-12-27",
+     "limite": "2027-12-27",
+     "alerte": 90,
+     "etat": "vert"
+    }
+   ],
+   "pages": [
+    {
+     "page": "index.html",
+     "passages": [
+      {
+       "jour": "2026-12-27",
+       "erreurs": [],
+       "prevenu": false,
+       "perime": false,
+       "muet": false
+      },
+      {
+       "jour": "2027-03-28",
+       "erreurs": [],
+       "prevenu": false,
+       "perime": false,
+       "muet": false
+      },
+      {
+       "jour": "2027-06-27",
+       "erreurs": [],
+       "prevenu": false,
+       "perime": false,
+       "muet": false
+      },
+      {
+       "jour": "2027-12-27",
+       "erreurs": [],
+       "prevenu": false,
+       "perime": false,
+       "muet": false
+      },
+      {
+       "jour": "2028-12-26",
+       "erreurs": [],
+       "prevenu": true,
+       "perime": true,
+       "muet": false
+      }
+     ]
+    }
+   ],
+   "etat": "vert"
+  },
+  {
    "nom": "Les clés de la salle",
    "sert": "Réserver, louer et suivre les salles communales",
    "depot": "les-cles-de-la-salle",
