@@ -61,6 +61,18 @@
    ],
    "pages": [ { "page": "index.html", "avertit": { "etiquette": "tarifs", "motif": "ont pu changer" } }, { "page": "a-jour/index.html", "avertit": { "etiquette": "tarifs", "motif": "ont pu changer" } }, { "page": "centre/index.html", "avertit": { "etiquette": "regles", "motif": "Dépassé" } } ]
   },
+  {
+   "nom": "Les clés de la salle", "sert": "Réserver, louer et suivre les salles communales", "depot": "les-cles-de-la-salle", "site": "https://sandrineanne.github.io/les-cles-de-la-salle/",
+   "preparer": ["bash", "-c", "python3 robot/loiret.py && python3 assembler.py"], "dossier": "dist",
+   "etiquettes": [
+    { "id": "donnees", "nom": "Communes, salles, services et défibrillateurs", "nature": "automatique", "date": { "fichier": "donnees/france/entete.json", "json": "lu" }, "delai": 45, "pourquoi": "Refaits par un robot entre le 4 et le 8 de chaque mois. Plus de 45 jours : le robot est en panne.", "lien": "https://github.com/SandrineAnne/les-cles-de-la-salle/actions" },
+    { "id": "prix", "nom": "Hausse des prix sur un an (Insee)", "nature": "automatique", "date": { "fichier": "donnees/insee.json", "json": "au" }, "delai": 85, "pourquoi": "Dernier jour du mois couvert par l'indice. L'Insee publie vers le 15 du mois suivant, le robot passe début du mois d'après.", "lien": "https://www.insee.fr/fr/statistiques/serie/011814632" },
+    { "id": "textes", "nom": "Textes de loi, décisions et réponses ministérielles", "nature": "droit", "date": { "fichier": "src/textes.js", "motif": "TEXTES_LUS_LE=\"(\\d{4}-\\d{2}-\\d{2})\"" }, "delai": 365, "pourquoi": "Choix : une relecture complète par an. Passé ce délai, l'outil le dit à l'écran.", "lien": "https://www.legifrance.gouv.fr/" },
+    { "id": "elections", "nom": "Dates des élections", "nature": "annuel", "limite": { "fichier": "src/public.js", "motif": "SCRUTINS = \\[.*j: '(\\d{4}-\\d{2}-\\d{2})'" }, "pourquoi": "Dernier scrutin connu de l'outil, qui ferme ces jours-là les salles de vote. Les suivants sont à ajouter dès leur annonce.", "lien": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1939" },
+    { "id": "vacances", "nom": "Calendrier des vacances scolaires", "nature": "liste", "limite": { "fichier": "donnees/france/entete.json", "json": "vacancesAu" }, "pourquoi": "Dernière date publiée pour la moitié au moins des académies. Au-delà, les créneaux de l'année ne sautent plus les vacances, et l'outil le signale.", "lien": "https://www.education.gouv.fr/calendrier-scolaire-100148" }
+   ],
+   "pages": [ { "page": "Les-cles-de-la-salle.html", "avertit": { "etiquette": "textes", "motif": "n’ont pas été relus depuis" } } ]
+  },
   { "nom": "Vivre dans un territoire", "sert": "La méthode pour refaire le site ailleurs", "depot": "vivre-dans-un-territoire", "etiquettes": [], "pages": [] },
   { "nom": "Construire une base Grist avec une IA", "sert": "La méthode et ses modèles", "depot": "Construire-base-Grist-avec-un-LLM", "etiquettes": [], "pages": [] },
   { "nom": "Skills pour les collectivités", "sert": "Fabriquer et entretenir des outils", "depot": "fabriquer-et-maintenir-ses-outils", "etiquettes": [], "pages": [] }
