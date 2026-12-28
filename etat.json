@@ -12,11 +12,17 @@
      "nom": "Avis de marchés",
      "producteur": "DILA, BOAMP",
      "lien": "https://boamp-datadila.opendatasoft.com/explore/dataset/boamp/",
-     "etat": "attente",
-     "vues": [],
-     "muette": "2026-12-28",
-     "detail": "UnicodeDecodeError : 'utf-8' codec can't decode byte 0x8b in position 1: invalid start byte",
-     "dit": "n’a pas répondu aujourd’hui : trop lente ou injoignable"
+     "etat": "vert",
+     "vues": [
+      "idweb",
+      "objet",
+      "famille",
+      "nature",
+      "nomacheteur",
+      "dateparution",
+      "datelimitereponse",
+      "donnees"
+     ]
     },
     {
      "nom": "Achats publiés",
@@ -884,7 +890,7 @@
      "nom": "Écoles, collèges et lycées",
      "producteur": "Éducation nationale",
      "lien": "https://data.education.gouv.fr/explore/dataset/fr-en-annuaire-education/",
-     "etat": "attente",
+     "etat": "vert",
      "vues": [
       "identifiant_de_l_etablissement",
       "nom_etablissement",
@@ -897,10 +903,7 @@
       "etat",
       "rpi_concentre",
       "rpi_disperse"
-     ],
-     "muette": "2026-12-28",
-     "detail": "UnicodeDecodeError : 'utf-8' codec can't decode byte 0x8b in position 1: invalid start byte",
-     "dit": "n’a pas répondu aujourd’hui : trop lente ou injoignable"
+     ]
     },
     {
      "nom": "France services",
@@ -1943,7 +1946,7 @@
    "site": "",
    "problemes": [],
    "sources": [],
-   "modifie": "2026-12-27",
+   "modifie": "2026-12-28",
    "etiquettes": [
     {
      "id": "temps",
