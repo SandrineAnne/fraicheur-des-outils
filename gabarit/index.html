@@ -83,7 +83,7 @@ const O=E.outils.map(o=>{const ets=o.etiquettes.map(e=>({...e,etat:maintenant(e)
 const nb=c=>O.filter(o=>o.etat===c).length,r=nb('rouge'),j=nb('jaune'),s=(k,a,b)=>k+' '+(k>1?b:a);
 $('titre').textContent=r?s(r,'outil est à traiter','outils sont à traiter'):j?s(j,'outil est à revoir bientôt','outils sont à revoir bientôt'):'Tout est à jour';
 $('quand').textContent=O.length+' outils contrôlés le '+fr(E.jour)+'. '+[nb('vert')?nb('vert')+' à jour':'',r&&j?j+' à revoir bientôt':'',nb('gris')?nb('gris')+' sans donnée datée':''].filter(Boolean).join(', ')+'.';
-const SO=O.flatMap(o=>o.sources||[]),bon=SO.filter(x=>x.etat==='vert').length;if(SO.length)const mu=SO.filter(x=>x.etat==='attente').length;$('quand').append(' ',SO.length===bon?bon+' sources publiques vérifiées, toutes en forme.':bon+' sources publiques en forme sur '+SO.length+(mu?', '+mu+(mu>1?' n’ont pas répondu aujourd’hui':' n’a pas répondu aujourd’hui'):'')+'.');
+const SO=O.flatMap(o=>o.sources||[]),bon=SO.filter(x=>x.etat==='vert').length,mu=SO.filter(x=>x.etat==='attente').length;if(SO.length)$('quand').append(' ',SO.length===bon?s(bon,'source publique vérifiée, en forme.','sources publiques vérifiées, toutes en forme.'):s(bon,'source publique en forme','sources publiques en forme')+' sur '+SO.length+(mu?', '+mu+(mu>1?' n’ont pas répondu aujourd’hui':' n’a pas répondu aujourd’hui'):'')+'.');
 const age=Math.round((auj-t(E.jour))/J);if(age>3){$('vieux').textContent='Le dernier contrôle a '+age+' jours : le robot ne passe plus. Les couleurs ci-dessous ne sont plus sûres.';$('vieux').hidden=false}
 // — frise —
 const L=O.flatMap(o=>o.etiquettes.filter(e=>e.limite&&e.nature!=='automatique').map(e=>({...e,outil:o.nom}))).sort((a,b)=>a.limite<b.limite?-1:1);

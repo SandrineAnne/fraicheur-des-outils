@@ -61,6 +61,19 @@ def test_du_registre_au_bilan():
 def test_silence_d_un_jour_ni_bon_ni_mauvais():
     import tempfile; d = pathlib.Path(tempfile.mkdtemp()); (d / 'o').mkdir(); reg = {'outils': [{'nom': 'Outil', 'sert': '', 'depot': 'o', 'etiquettes': [], 'pages': [], 'sources': [ods]}]}
     PAGES[JEU] = 503; a = c.controler(reg, d, J('2027-01-01'), voyage=False); t = c.bilan(a); assert a['outils'][0]['etat'] == 'gris' and '0 sur 1' in t and 'sans réponse aujourd’hui' in t and '🟡' not in t and '🔴' not in t, t
+def test_la_page_s_ouvre_et_dit_juste():
+    """La page publiée, dans un vrai navigateur : aucune erreur, chaque outil affiché, et les bons mots pour chaque cas."""
+    from playwright.sync_api import sync_playwright
+    x = lambda n, e, dit=None: {'nom': n, 'producteur': 'P', 'lien': 'https://exemple.fr/', 'etat': e, **({'dit': dit} if dit else {})}; o = lambda n, e, *S: {'nom': n, 'sert': 's', 'depot': n, 'site': '', 'problemes': [], 'modifie': '2027-01-01', 'etiquettes': [], 'pages': [], 'sources': list(S), 'etat': e}
+    cas = [([o('A', 'gris', x('S1', 'vert'), x('S2', 'vert'))], '2 sources publiques vérifiées, toutes en forme', '2 sources, toutes en forme', False), ([o('A', 'gris', x('S1', 'vert'), x('S2', 'attente', 'n’a pas répondu'))], '1 source publique en forme sur 2, 1 n’a pas répondu', '1 sans réponse', False),
+           ([o('A', 'jaune', x('S1', 'rouge', 'a changé de forme'), x('S2', 'vert'))], 'sur 2.', '1 à regarder', True), ([o('A', 'gris')], '', None, None)]
+    with sync_playwright() as p:
+        b = p.chromium.launch()
+        for outils, tete, resume, ouvert in cas:
+            g = b.new_page(); E = []; g.on('pageerror', lambda e: E.append(str(e))); g.set_content(c.page({'jour': '2027-01-02', 'outils': outils})); assert not E, E; assert g.locator('.outils>li').count() == len(outils) and tete in g.inner_text('#quand'), g.inner_text('header')
+            assert (g.locator('.src').count() == 0) if resume is None else (resume in g.inner_text('.src summary') and g.evaluate("document.querySelector('.src').open") == ouvert), g.inner_text('.outils')
+        vraie = b.new_page(); E = []; vraie.on('pageerror', lambda e: E.append(str(e))); vraie.set_content(c.page(json.loads((R / 'etat.json').read_text(encoding='utf-8')))); assert not E and vraie.locator('.outils>li').count() >= 10, E
+        b.close()
 def test_registre_bien_forme():
     S, depots = json.loads((R / 'sources.json').read_text(encoding='utf-8')), {o['depot'] for o in json.loads((R / 'outils.json').read_text(encoding='utf-8'))['outils']}; assert set(S) <= depots
     for d, L in S.items():
