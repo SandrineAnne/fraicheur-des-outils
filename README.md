@@ -32,6 +32,8 @@ Le vert parle des dates, pas de l'exactitude d'un chiffre. Et une loi peut chang
 
 **Aucun outil ne s'arrête.** Les données sont déjà dedans. L'outil passe au jaune, et le signalement nomme la source et la colonne.
 
+![Un outil et ses onze sources, toutes en forme](images/sources.webp)
+
 | Ce qui arrive | Ce que dit le robot |
 |---|---|
 | Une colonne change de nom | Le jour même, avec son nom |
