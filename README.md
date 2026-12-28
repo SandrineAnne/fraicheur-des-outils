@@ -36,7 +36,7 @@ Le vert parle des dates, pas de l'exactitude d'un chiffre. Et une loi peut chang
 |---|---|
 | Une colonne change de nom | Le jour même, avec son nom |
 | Un fichier disparaît du catalogue, une adresse ne mène plus nulle part | Le jour même, ou le lendemain |
-| Une source ne répond pas | Le deuxième jour seulement : une panne d'une nuit n'intéresse personne |
+| Une source ne répond pas | Le premier jour, elle est comptée à part, sans alerte. Le deuxième, l'alerte part |
 | Une colonne s'ajoute, l'ordre change | Rien : sans conséquence |
 
 Seule la description de la source est demandée, jamais le fichier entier. Le registre est dans [`sources.json`](sources.json), le programme dans [`sources.py`](sources.py).

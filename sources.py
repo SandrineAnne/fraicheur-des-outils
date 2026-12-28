@@ -6,7 +6,7 @@ Dans sources.json, quatre genres :
   csv        fichier plat : seul le début est lu, pour l'en-tête
   datagouv   fichier dont l'adresse change à chaque parution : retrouvé par son titre dans le jeu de data.gouv.fr
   json       une petite réponse d'exemple : les noms du premier élément (ou, avec « valeurs », la liste des identifiants attendus)
-Règle : les colonnes vues sont retenues d'un jour à l'autre (etat.json). Une colonne qui disparaît est nommée le jour même. Une source muette n'est dite qu'à partir du deuxième jour."""
+Règle : les colonnes vues sont retenues d'un jour à l'autre (etat.json). Une colonne qui disparaît est nommée le jour même. Une source muette ne donne l'alerte que le deuxième jour. Le premier, elle est comptée à part : ni bonne, ni mauvaise."""
 import concurrent.futures, csv, datetime as dt, io, json, re, time, urllib.parse, urllib.request
 UA = {'User-Agent': 'fraicheur-des-outils (github.com/SandrineAnne/fraicheur-des-outils)', 'Accept-Encoding': 'identity'}
 PAUSES = (4, 12)  # deux nouveaux essais avant de dire qu'une source ne répond pas
@@ -52,7 +52,8 @@ def juger(s, avant, jour, lu=None):
     if isinstance(e, LookupError): return {**r, 'etat': 'rouge', 'dit': str(e) if not isinstance(e, KeyError) else f'la réponse a changé de forme ({e} introuvable)', 'vues': vues}
     if isinstance(e, Exception):
         depuis = avant.get('muette') or jour.isoformat(); n = (jour - dt.date.fromisoformat(depuis)).days + 1; perdue = getattr(e, 'code', 0) in (404, 410)
-        return {**r, 'vues': vues, 'muette': depuis, **({'etat': 'rouge' if perdue else 'jaune', 'dit': f'ne répond pas depuis {n} jours' + (' : adresse introuvable' if perdue else '')} if n > 1 else {})}
+        motif = 'adresse introuvable' if perdue else 'accès refusé' if getattr(e, 'code', 0) in (401, 403) else f'erreur {e.code}' if hasattr(e, 'code') else 'trop lente ou injoignable'
+        return {**r, 'vues': vues, 'muette': depuis, 'detail': f'{type(e).__name__} : {e}'[:160], **({'etat': 'rouge' if perdue else 'jaune', 'dit': f'ne répond pas depuis {n} jours : {motif}'} if n > 1 else {'etat': 'attente', 'dit': f'n’a pas répondu aujourd’hui : {motif}'})}
     lues = s['colonnes']; perdues = [c for c in lues if c in vues and c not in presentes]; jamais = [c for c in lues if c not in vues and c not in presentes]; r['vues'] = [c for c in lues if c in presentes or c in vues]
     if perdues: return {**r, 'etat': 'rouge', 'dit': 'a changé de forme, introuvable : ' + ', '.join(perdues)}
     if jamais: return {**r, 'etat': 'jaune', 'dit': 'colonne attendue et jamais vue : ' + ', '.join(jamais)}

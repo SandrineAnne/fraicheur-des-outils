@@ -94,7 +94,7 @@ def controler(registre, copies, jour, voyage=True, reseau=True, avant=None):
                 m = next((x for x in p['passages'] if x['muet']), None)
                 if m: r['problemes'].append(f'{p["page"]} : ouverte à la date du {fr(m["jour"])}, données dépassées sans avertissement.')
         # Une source qui change n'arrête pas l'outil : ses données sont déjà dedans. Il est « à revoir » avant la prochaine mise à jour, jamais « à traiter ».
-        etats = [e['etat'] for e in r['etiquettes']] + ['jaune' for s in r['sources'] if s['etat'] != 'vert'] + (['rouge'] if any('avertissement' not in x for x in r['problemes']) else ['jaune'] if r['problemes'] else [])
+        etats = [e['etat'] for e in r['etiquettes']] + ['jaune' for s in r['sources'] if s['etat'] in ('jaune', 'rouge')] + (['rouge'] if any('avertissement' not in x for x in r['problemes']) else ['jaune'] if r['problemes'] else [])
         r['etat'] = max(etats, key=RANG.get) if etats else 'gris'; outils.append(r)
     return {'jour': jour.isoformat(), 'outils': outils}
 
@@ -106,12 +106,14 @@ def bilan(e):
         lim = sorted((x['limite'], x['nom']) for x in o['etiquettes'] if 'limite' in x and x['nature'] != 'automatique') or sorted((x['limite'], x['nom']) for x in o['etiquettes'] if 'limite' in x)
         L.append(f'| {o["nom"]} | {mot[o["etat"]]} | {fr(lim[0][0]) + " : " + lim[0][1] if lim else "aucune"} | {f"{sum(s['etat'] == 'vert' for s in o['sources'])} sur {len(o['sources'])}" if o.get('sources') else ""} |')
     p = [f'- **{o["nom"]}** : {x}' for o in e['outils'] for x in o['problemes']]
-    p += [f'- **{o["nom"]}** : la source [{s["nom"]}]({s["lien"]}) ({s["producteur"]}) {s["dit"]}. L’outil marche toujours. À corriger avant la prochaine mise à jour de ses données.' for o in e['outils'] for s in o.get('sources', []) if 'dit' in s]
+    p += [f'- **{o["nom"]}** : la source [{s["nom"]}]({s["lien"]}) ({s["producteur"]}) {s["dit"]}. L’outil marche toujours. À corriger avant la prochaine mise à jour de ses données.' for o in e['outils'] for s in o.get('sources', []) if s['etat'] in ('jaune', 'rouge')]
+    q = [f'- [{s["nom"]}]({s["lien"]}) ({s["producteur"]}), pour {o["nom"]} : {s["dit"].split(" : ")[-1]}.' for o in e['outils'] for s in o.get('sources', []) if s['etat'] == 'attente']
+    if q: p = (p or ['Rien.']) + ['', '### Sources sans réponse aujourd’hui', '', 'À confirmer demain : une panne d’un jour ne donne pas l’alerte.', ''] + q
     return '\n'.join(L + ['', '### À regarder', ''] + (p or ['Rien.'])) + '\n'
 def page(e):
     t = (R / 'gabarit/index.html').read_text(encoding='utf-8')
     return t.replace('@@POLICE@@', base64.b64encode((R / 'gabarit/figtree.woff2').read_bytes()).decode()).replace('@@ETAT@@', json.dumps(e, ensure_ascii=False).replace('<', '\\u003c'))
-def signature(e): return sorted((o['depot'], x) for o in e['outils'] for x in o['problemes'] + [f'{i["nom"]} : {i["etat"]}' for i in o['etiquettes'] if i['etat'] != 'vert'] + [f'{s["nom"]} : {s["dit"].split(" depuis ")[0]}' for s in o.get('sources', []) if 'dit' in s])
+def signature(e): return sorted((o['depot'], x) for o in e['outils'] for x in o['problemes'] + [f'{i["nom"]} : {i["etat"]}' for i in o['etiquettes'] if i['etat'] != 'vert'] + [f'{s["nom"]} : {s["dit"].split(" depuis ")[0]}' for s in o.get('sources', []) if s['etat'] in ('jaune', 'rouge')])
 
 if __name__ == '__main__':
     a = argparse.ArgumentParser(); a.add_argument('copies', type=pathlib.Path); a.add_argument('--jour', type=dt.date.fromisoformat, default=dt.date.today()); a.add_argument('--sans-voyage', action='store_true'); a.add_argument('--sans-reseau', action='store_true'); a = a.parse_args()

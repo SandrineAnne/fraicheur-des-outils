@@ -26,9 +26,9 @@ def test_colonne_ajoutee_sans_importance(): assert suite(ods, ('2027-01-01', JEU
 def test_colonne_jamais_vue(): r = suite(ods, ('2027-01-01', JEU, champs('siren')))[0]; assert r['etat'] == 'jaune' and 'jamais vue : montant' in r['dit'], r
 def test_panne_d_un_jour_silencieuse():
     a, b, d, e = suite(ods, ('2027-01-01', JEU, champs('siren', 'montant')), ('2027-01-02', JEU, 503), ('2027-01-03', JEU, 503), ('2027-01-04', JEU, champs('siren', 'montant')))
-    assert b['etat'] == 'vert' and 'dit' not in b and d['etat'] == 'jaune' and '2 jours' in d['dit'] and e['etat'] == 'vert' and 'muette' not in e, (b, d, e)
+    assert b['etat'] == 'attente' and 'aujourd’hui : erreur 503' in b['dit'] and d['etat'] == 'jaune' and '2 jours' in d['dit'] and e['etat'] == 'vert' and 'muette' not in e, (b, d, e)
 def test_panne_n_efface_pas_la_memoire(): L = suite(ods, ('2027-01-01', JEU, champs('siren', 'montant')), ('2027-01-02', JEU, 500), ('2027-01-03', JEU, champs('siren'))); assert L[2]['etat'] == 'rouge' and 'montant' in L[2]['dit'], L[2]
-def test_adresse_supprimee(): L = suite(ods, ('2027-01-01', JEU, champs('siren', 'montant')), ('2027-01-02', JEU, None), ('2027-01-03', JEU, None)); assert L[1]['etat'] == 'vert' and L[2]['etat'] == 'rouge' and 'adresse introuvable' in L[2]['dit'], L
+def test_adresse_supprimee(): L = suite(ods, ('2027-01-01', JEU, champs('siren', 'montant')), ('2027-01-02', JEU, None), ('2027-01-03', JEU, None)); assert L[1]['etat'] == 'attente' and L[2]['etat'] == 'rouge' and 'adresse introuvable' in L[2]['dit'], L
 def test_reponse_d_une_autre_forme(): L = suite(ods, ('2027-01-01', JEU, champs('siren', 'montant')), ('2027-01-02', JEU, {'autre': []})); assert L[1]['etat'] == 'rouge' and 'changé de forme' in L[1]['dit'], L[1]
 def test_fichiers_plats():
     for sep in ';,|\t':
@@ -54,6 +54,9 @@ def test_du_registre_au_bilan():
     assert a['outils'][0]['etat'] == 'gris' and b['outils'][0]['etat'] == 'jaune', 'une source qui change ne met jamais l’outil au rouge'
     t = c.bilan(b); assert '🟡' in t and '0 sur 1' in t and 'introuvable : montant' in t and 'L’outil marche toujours' in t and '🔴' not in t, t
     assert c.signature(a) != c.signature(b) and c.controler(reg, d, J('2027-01-03'), voyage=False, reseau=False, avant=b)['outils'][0]['sources'] == b['outils'][0]['sources']
+def test_silence_d_un_jour_ni_bon_ni_mauvais():
+    import tempfile; d = pathlib.Path(tempfile.mkdtemp()); (d / 'o').mkdir(); reg = {'outils': [{'nom': 'Outil', 'sert': '', 'depot': 'o', 'etiquettes': [], 'pages': [], 'sources': [ods]}]}
+    PAGES[JEU] = 503; a = c.controler(reg, d, J('2027-01-01'), voyage=False); t = c.bilan(a); assert a['outils'][0]['etat'] == 'gris' and '0 sur 1' in t and 'sans réponse aujourd’hui' in t and '🟡' not in t and '🔴' not in t, t
 def test_registre_bien_forme():
     S, depots = json.loads((R / 'sources.json').read_text(encoding='utf-8')), {o['depot'] for o in json.loads((R / 'outils.json').read_text(encoding='utf-8'))['outils']}; assert set(S) <= depots
     for d, L in S.items():
