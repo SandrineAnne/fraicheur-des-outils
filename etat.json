@@ -12,9 +12,11 @@
      "nom": "Avis de marchés",
      "producteur": "DILA, BOAMP",
      "lien": "https://boamp-datadila.opendatasoft.com/explore/dataset/boamp/",
-     "etat": "vert",
+     "etat": "attente",
      "vues": [],
-     "muette": "2026-12-28"
+     "muette": "2026-12-28",
+     "detail": "UnicodeDecodeError : 'utf-8' codec can't decode byte 0x8b in position 1: invalid start byte",
+     "dit": "n’a pas répondu aujourd’hui : trop lente ou injoignable"
     },
     {
      "nom": "Achats publiés",
@@ -140,7 +142,7 @@
      ]
     }
    ],
-   "modifie": "2026-12-27",
+   "modifie": "2026-12-28",
    "etiquettes": [
     {
      "id": "seuils",
@@ -277,8 +279,12 @@
      "producteur": "DGFiP",
      "lien": "https://data.economie.gouv.fr/explore/dataset/balances-comptables-des-communes-en-2025/",
      "etat": "vert",
-     "vues": [],
-     "muette": "2026-12-28"
+     "vues": [
+      "siren",
+      "compte",
+      "obnetdeb",
+      "obnetcre"
+     ]
     }
    ],
    "modifie": "2026-12-27",
@@ -638,8 +644,15 @@
      "producteur": "Assurance maladie",
      "lien": "https://data.ameli.fr/explore/dataset/demographie-effectifs-et-les-densites/",
      "etat": "vert",
-     "vues": [],
-     "muette": "2026-12-28"
+     "vues": [
+      "annee",
+      "profession_sante",
+      "libelle_sexe",
+      "departement",
+      "libelle_departement",
+      "classe_age",
+      "effectif"
+     ]
     },
     {
      "nom": "Diagnostics énergétiques",
@@ -871,7 +884,7 @@
      "nom": "Écoles, collèges et lycées",
      "producteur": "Éducation nationale",
      "lien": "https://data.education.gouv.fr/explore/dataset/fr-en-annuaire-education/",
-     "etat": "vert",
+     "etat": "attente",
      "vues": [
       "identifiant_de_l_etablissement",
       "nom_etablissement",
@@ -884,7 +897,10 @@
       "etat",
       "rpi_concentre",
       "rpi_disperse"
-     ]
+     ],
+     "muette": "2026-12-28",
+     "detail": "UnicodeDecodeError : 'utf-8' codec can't decode byte 0x8b in position 1: invalid start byte",
+     "dit": "n’a pas répondu aujourd’hui : trop lente ou injoignable"
     },
     {
      "nom": "France services",
@@ -1261,8 +1277,19 @@
      "producteur": "DGFiP",
      "lien": "https://data.economie.gouv.fr/explore/dataset/balances-comptables-des-communes-en-2025/",
      "etat": "vert",
-     "vues": [],
-     "muette": "2026-12-28"
+     "vues": [
+      "ndept",
+      "insee",
+      "siren",
+      "nomen",
+      "lbudg",
+      "compte",
+      "obnetdeb",
+      "obnetcre",
+      "oobdeb",
+      "oobcre",
+      "cbudg"
+     ]
     },
     {
      "nom": "Balances des intercommunalités",
@@ -1415,7 +1442,7 @@
      ]
     }
    ],
-   "modifie": "2026-12-27",
+   "modifie": "2026-12-28",
    "etiquettes": [
     {
      "id": "regles",
