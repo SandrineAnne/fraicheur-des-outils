@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Fraîcheur des outils : lit les dates DANS chaque outil, ouvre chaque page à des dates futures, écrit etat.json, site/index.html et bilan.md.
+"""Fraîcheur des outils : lit les dates DANS chaque outil, ouvre chaque page à des dates futures, vérifie la forme de chaque source (sources.py), écrit etat.json, site/index.html et bilan.md.
 Usage : python3 controler.py <dossier des copies> [--jour AAAA-MM-JJ] [--sans-voyage] [--sans-reseau]
 Règle : aucune date n'est recopiée à la main. Une date introuvable dans l'outil est une anomalie, jamais une supposition."""
 import argparse, base64, datetime as dt, functools, http.server, json, pathlib, re, subprocess, sys, threading, urllib.request
-R = pathlib.Path(__file__).resolve().parent
+R = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(R)); import sources
 MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre']
 BIENTOT = {'droit': 90, 'annuel': 60, 'liste': 90, 'automatique': 0}  # jours d'avance de l'alerte jaune : un choix ; jamais plus du tiers du délai de l'étiquette
 VOYAGES = [0, 91, 182, 365, 730]  # aujourd'hui, 3 mois, 6 mois, 1 an, 2 ans
@@ -75,10 +75,11 @@ def en_ligne(url):
     try: return urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'fraicheur-des-outils'}), timeout=30).status == 200
     except Exception: return False
 
-def controler(registre, copies, jour, voyage=True, reseau=True):
-    outils = []
+def controler(registre, copies, jour, voyage=True, reseau=True, avant=None):
+    outils = []; retenu = {o['depot']: o.get('sources') or [] for o in (avant or {}).get('outils', [])}  # sans réseau, le dernier état connu des sources reste
+    vues = sources.controler({o['depot']: o['sources'] for o in registre['outils'] if o.get('sources')}, retenu, jour) if reseau else retenu
     for o in registre['outils']:
-        d = copies / o['depot']; r = {k: o.get(k, '') for k in ('nom', 'sert', 'depot', 'site')}; r['problemes'] = []
+        d = copies / o['depot']; r = {k: o.get(k, '') for k in ('nom', 'sert', 'depot', 'site')}; r['problemes'] = []; r['sources'] = vues.get(o['depot'], [])
         if not d.is_dir(): r.update(etat='rouge', etiquettes=[], pages=[]); r['problemes'].append('Dépôt introuvable.'); outils.append(r); continue
         r['modifie'] = subprocess.run(['git', '-C', str(d), 'log', '-1', '--format=%cs'], capture_output=True, text=True).stdout.strip()
         r['etiquettes'] = [juger(e, d, jour) for e in o['etiquettes']]; r['pages'] = []
@@ -92,27 +93,31 @@ def controler(registre, copies, jour, voyage=True, reseau=True):
                     if x['erreurs']: r['problemes'].append(f'{p["page"]} : erreur au {fr(x["jour"])} ({x["erreurs"][0]}).'); break
                 m = next((x for x in p['passages'] if x['muet']), None)
                 if m: r['problemes'].append(f'{p["page"]} : ouverte à la date du {fr(m["jour"])}, données dépassées sans avertissement.')
-        etats = [e['etat'] for e in r['etiquettes']] + (['rouge'] if any('avertissement' not in x for x in r['problemes']) else ['jaune'] if r['problemes'] else [])
+        # Une source qui change n'arrête pas l'outil : ses données sont déjà dedans. Il est « à revoir » avant la prochaine mise à jour, jamais « à traiter ».
+        etats = [e['etat'] for e in r['etiquettes']] + ['jaune' for s in r['sources'] if s['etat'] != 'vert'] + (['rouge'] if any('avertissement' not in x for x in r['problemes']) else ['jaune'] if r['problemes'] else [])
         r['etat'] = max(etats, key=RANG.get) if etats else 'gris'; outils.append(r)
     return {'jour': jour.isoformat(), 'outils': outils}
 
 def fr(j): d = dt.date.fromisoformat(j); return f'{"1er" if d.day == 1 else d.day} {MOIS[d.month - 1]} {d.year}'
 def bilan(e):
     mot = {'vert': '🟢 À jour', 'jaune': '🟡 À revoir bientôt', 'rouge': '🔴 À traiter', 'gris': '⚪ Sans donnée datée'}
-    L = [f'## Contrôle du {fr(e["jour"])}', '', '| Outil | État | Prochaine date limite |', '|---|---|---|']
+    L = [f'## Contrôle du {fr(e["jour"])}', '', '| Outil | État | Prochaine date limite | Sources en forme |', '|---|---|---|---|']
     for o in e['outils']:
         lim = sorted((x['limite'], x['nom']) for x in o['etiquettes'] if 'limite' in x and x['nature'] != 'automatique') or sorted((x['limite'], x['nom']) for x in o['etiquettes'] if 'limite' in x)
-        L.append(f'| {o["nom"]} | {mot[o["etat"]]} | {fr(lim[0][0]) + " : " + lim[0][1] if lim else "aucune"} |')
+        L.append(f'| {o["nom"]} | {mot[o["etat"]]} | {fr(lim[0][0]) + " : " + lim[0][1] if lim else "aucune"} | {f"{sum(s['etat'] == 'vert' for s in o['sources'])} sur {len(o['sources'])}" if o.get('sources') else ""} |')
     p = [f'- **{o["nom"]}** : {x}' for o in e['outils'] for x in o['problemes']]
+    p += [f'- **{o["nom"]}** : la source [{s["nom"]}]({s["lien"]}) ({s["producteur"]}) {s["dit"]}. L’outil marche toujours. À corriger avant la prochaine mise à jour de ses données.' for o in e['outils'] for s in o.get('sources', []) if 'dit' in s]
     return '\n'.join(L + ['', '### À regarder', ''] + (p or ['Rien.'])) + '\n'
 def page(e):
     t = (R / 'gabarit/index.html').read_text(encoding='utf-8')
     return t.replace('@@POLICE@@', base64.b64encode((R / 'gabarit/figtree.woff2').read_bytes()).decode()).replace('@@ETAT@@', json.dumps(e, ensure_ascii=False).replace('<', '\\u003c'))
-def signature(e): return sorted((o['depot'], x) for o in e['outils'] for x in o['problemes'] + [f'{i["nom"]} : {i["etat"]}' for i in o['etiquettes'] if i['etat'] != 'vert'])
+def signature(e): return sorted((o['depot'], x) for o in e['outils'] for x in o['problemes'] + [f'{i["nom"]} : {i["etat"]}' for i in o['etiquettes'] if i['etat'] != 'vert'] + [f'{s["nom"]} : {s["dit"].split(" depuis ")[0]}' for s in o.get('sources', []) if 'dit' in s])
 
 if __name__ == '__main__':
     a = argparse.ArgumentParser(); a.add_argument('copies', type=pathlib.Path); a.add_argument('--jour', type=dt.date.fromisoformat, default=dt.date.today()); a.add_argument('--sans-voyage', action='store_true'); a.add_argument('--sans-reseau', action='store_true'); a = a.parse_args()
-    f = R / 'etat.json'; avant = signature(json.loads(f.read_text())) if f.exists() else None
-    e = controler(json.loads((R / 'outils.json').read_text(encoding='utf-8')), a.copies.resolve(), a.jour, not a.sans_voyage, not a.sans_reseau)
+    f = R / 'etat.json'; hier = json.loads(f.read_text(encoding='utf-8')) if f.exists() else None; avant = signature(hier) if hier else None
+    registre = json.loads((R / 'outils.json').read_text(encoding='utf-8')); S = json.loads((R / 'sources.json').read_text(encoding='utf-8'))
+    for o in registre['outils']: o['sources'] = S.get(o['depot'], [])
+    e = controler(registre, a.copies.resolve(), a.jour, not a.sans_voyage, not a.sans_reseau, hier)
     f.write_text(json.dumps(e, ensure_ascii=False, indent=1) + '\n', encoding='utf-8'); (R / 'site').mkdir(exist_ok=True); (R / 'site/index.html').write_text(page(e), encoding='utf-8'); (R / 'bilan.md').write_text(bilan(e), encoding='utf-8')
     print(bilan(e)); print('CHANGEMENT' if signature(e) != avant else 'PAREIL')

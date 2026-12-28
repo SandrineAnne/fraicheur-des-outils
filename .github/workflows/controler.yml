@@ -1,13 +1,16 @@
-# Chaque jour : lit les dates dans tous les outils, ouvre leurs pages à des dates futures, refait la page de fraîcheur, prévient quand il y a quelque chose à regarder.
+# Chaque jour : lit les dates dans tous les outils, ouvre leurs pages à des dates futures, vérifie la forme de chaque source publique, refait la page de fraîcheur, prévient quand il y a quelque chose à regarder.
 # Ne modifie jamais les autres dépôts : il en prend une copie en lecture.
 name: Contrôler la fraîcheur
 on:
-  schedule:
+  schedule:   # GitHub saute parfois un passage : quatre créneaux, le premier qui réussit suffit
     - cron: '37 4 * * *'
+    - cron: '7 7 * * *'
+    - cron: '37 9 * * *'
+    - cron: '7 13 * * *'
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['outils.json', 'controler.py', 'gabarit/**', '.github/workflows/controler.yml']
+    paths: ['outils.json', 'sources.json', 'controler.py', 'sources.py', 'gabarit/**', '.github/workflows/controler.yml']
 permissions: {}
 concurrency:
   group: fraicheur
@@ -15,33 +18,46 @@ jobs:
   controler:
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    outputs:
+      faire: ${{ steps.quand.outputs.faire }}
     permissions:
       contents: write   # garder le résultat de chaque jour
       issues: write     # prévenir quand quelque chose change
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Déjà fait aujourd'hui ?
+        id: quand
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$(python3 -c "import json;print(json.load(open('etat.json'))['jour'])")" = "$(date +%F)" ]; then echo 'Le contrôle du jour est déjà fait.'; else echo 'faire=oui' >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        if: steps.quand.outputs.faire == 'oui'
         with:
           python-version: '3.13'
       - name: Préparer le navigateur
+        if: steps.quand.outputs.faire == 'oui'
         run: pip install --quiet playwright==1.63.0 && playwright install --with-deps chromium
       - name: Essais
-        run: python3 tests/test_controler.py
+        if: steps.quand.outputs.faire == 'oui'
+        run: python3 tests/test_controler.py && python3 tests/test_sources.py
       - name: Prendre une copie des outils
+        if: steps.quand.outputs.faire == 'oui'
         run: python3 -c "import json;r=json.load(open('outils.json'));print('\n'.join(r['proprietaire']+'/'+o['depot'] for o in r['outils']))" | while read -r d; do git clone --quiet --depth 1 "https://github.com/$d.git" "$RUNNER_TEMP/copies/${d#*/}" || echo "Copie impossible - $d"; done
       - name: Contrôler
         id: controle
+        if: steps.quand.outputs.faire == 'oui'
         run: |
           python3 controler.py "$RUNNER_TEMP/copies" | tee "$RUNNER_TEMP/sortie.txt"
           cat bilan.md >> "$GITHUB_STEP_SUMMARY"
           echo "etat=$(tail -1 "$RUNNER_TEMP/sortie.txt")" >> "$GITHUB_OUTPUT"
       - name: Garder le résultat
+        if: steps.quand.outputs.faire == 'oui'
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add etat.json bilan.md site
           git diff --cached --quiet || { git commit --quiet -m "Contrôle du $(date +%d/%m/%Y)"; git push --quiet; }
       - name: Prévenir si quelque chose a changé
+        if: steps.quand.outputs.faire == 'oui'
         env:
           GH_TOKEN: ${{ github.token }}
           ETAT: ${{ steps.controle.outputs.etat }}
@@ -52,10 +68,12 @@ jobs:
           elif [ -z "$n" ]; then gh issue create --title 'Fraîcheur des outils : à regarder' --body-file bilan.md
           elif [ "$ETAT" = 'CHANGEMENT' ]; then gh issue comment "$n" --body-file bilan.md; fi
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.0
+        if: steps.quand.outputs.faire == 'oui'
         with:
           path: site
   publier:
     needs: controler
+    if: needs.controler.outputs.faire == 'oui'
     runs-on: ubuntu-latest
     permissions:
       pages: write

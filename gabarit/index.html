@@ -40,6 +40,8 @@ dt,dd{margin:0;padding:7px 0;border-top:1px dashed var(--trait);font-size:16px}
 dd{text-align:right;font-weight:650;font-variant-numeric:tabular-nums}dd.jaune{color:var(--jaune-t)}dd.rouge{color:var(--rouge)}dd span{display:block;font-weight:400;font-size:14px;color:var(--doux)}
 dt small{display:block;font-size:14px;color:var(--doux);line-height:1.4;max-width:58ch}
 .pb{margin:12px 0 0;padding:11px 15px;border-radius:9px;background:var(--jaune-f);color:var(--jaune-t);font-size:15.5px}.pb.r{background:var(--rouge-f);color:var(--rouge)}.pb p{margin:0}
+.src{background:none;border-radius:0;padding:0;margin:12px 0 0}.src summary{font-size:16px;font-weight:650;color:var(--vert);width:fit-content}.src.jaune summary{color:var(--jaune-t)}
+.src ul{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:0 22px}.src li{padding:7px 0;border-top:1px dashed var(--trait);font-size:15.5px;line-height:1.35}.src li small{display:block;color:var(--doux);font-size:14px}.src li.k small{color:var(--jaune-t);font-weight:600}
 .dat{margin:10px 0 0;font-size:14.5px;color:var(--doux)}
 details{background:var(--blanc);border-radius:18px;padding:18px 28px}summary{cursor:pointer;font-weight:700;font-size:18px}details p,details li{max-width:70ch}
 footer{padding:22px 0 60px;color:var(--doux);font-size:15px}
@@ -60,6 +62,7 @@ footer{padding:22px 0 60px;color:var(--doux);font-size:15px}
 <p><b>Jaune</b> : une date limite approche (90 jours avant pour le droit et les calendriers, 60 jours pour les données annuelles, moins quand le délai est court), ou un outil ne préviendrait pas quand ses données seront dépassées. Ces délais sont un choix, pas une règle officielle.</p>
 <p><b>Gris</b> : l’outil ne contient pas de donnée datée.</p>
 <p><b>Le voyage dans le temps.</b> Chaque jour, un robot ouvre les pages en réglant l’horloge à aujourd’hui, puis dans trois mois, six mois, un an et deux ans. Il cherche les erreurs qui apparaîtraient et vérifie que l’outil prévient quand ses données sont dépassées.</p>
+<p><b>Les sources.</b> Chaque jour, un petit test demande à chaque source publique si elle répond et si ses colonnes portent toujours le même nom. Les données sont déjà dans les outils : une source qui change n’en arrête aucun. Le test laisse le temps de corriger avant la prochaine mise à jour. Les deux sites « Vivre dans » relisent leurs sources eux-mêmes, chaque jour, avec leur propre contrôle.</p>
 <p><b>Ce que le vert ne dit pas.</b> Il porte sur les dates, pas sur l’exactitude d’un chiffre. Une loi peut aussi changer avant la date prévue.</p></details></section>
 </main>
 <footer>Page refaite chaque jour, sans cookie ni mesure d’audience. <a href="https://github.com/SandrineAnne/fraicheur-des-outils">Le code et la méthode</a>. Accessibilité : non conforme (aucun audit réalisé).</footer>
@@ -80,6 +83,7 @@ const O=E.outils.map(o=>{const ets=o.etiquettes.map(e=>({...e,etat:maintenant(e)
 const nb=c=>O.filter(o=>o.etat===c).length,r=nb('rouge'),j=nb('jaune'),s=(k,a,b)=>k+' '+(k>1?b:a);
 $('titre').textContent=r?s(r,'outil est à traiter','outils sont à traiter'):j?s(j,'outil est à revoir bientôt','outils sont à revoir bientôt'):'Tout est à jour';
 $('quand').textContent=O.length+' outils contrôlés le '+fr(E.jour)+'. '+[nb('vert')?nb('vert')+' à jour':'',r&&j?j+' à revoir bientôt':'',nb('gris')?nb('gris')+' sans donnée datée':''].filter(Boolean).join(', ')+'.';
+const SO=O.flatMap(o=>o.sources||[]),bon=SO.filter(x=>x.etat==='vert').length;if(SO.length)$('quand').append(' ',SO.length===bon?bon+' sources publiques vérifiées, toutes en forme.':bon+' sources publiques en forme sur '+SO.length+'.');
 const age=Math.round((auj-t(E.jour))/J);if(age>3){$('vieux').textContent='Le dernier contrôle a '+age+' jours : le robot ne passe plus. Les couleurs ci-dessous ne sont plus sûres.';$('vieux').hidden=false}
 // — frise —
 const L=O.flatMap(o=>o.etiquettes.filter(e=>e.limite&&e.nature!=='automatique').map(e=>({...e,outil:o.nom}))).sort((a,b)=>a.limite<b.limite?-1:1);
@@ -96,11 +100,14 @@ if(g.length){const a=Math.min(auj,t(g[0].limite)),z=t(g[g.length-1].limite)+40*J
 const MOT={vert:'À jour',jaune:'À revoir',rouge:'À traiter',gris:'Sans date'},P={vert:'M2 8.5l4 4 8-9',jaune:'M8 2v7.5M8 13.4v.2',rouge:'M3 3l10 10M13 3L3 13',gris:'M3 8h10'};
 const svg=c=>{const S='http://www.w3.org/2000/svg',e=document.createElementNS(S,'svg'),q=document.createElementNS(S,'path');e.setAttribute('viewBox','0 0 16 16');e.setAttribute('aria-hidden','true');q.setAttribute('d',P[c]);for(const [k,v] of [['fill','none'],['stroke','currentColor'],['stroke-width','2.6'],['stroke-linecap','round'],['stroke-linejoin','round']])q.setAttribute(k,v);e.append(q);return e};
 const reste=e=>{const k=Math.round((t(e.limite)-auj)/J);return k<0?'dépassé depuis '+(-k)+(k<-1?' jours':' jour'):k===0?'dernier jour':k<60?'encore '+k+(k>1?' jours':' jour'):'encore '+Math.floor(k/30.44)+' mois'};
+const srcs=o=>{const l=o.sources||[],k=l.filter(x=>x.etat!=='vert');if(!l.length)return null;const n=l.length+(l.length>1?' sources':' source');
+ return el('details',{class:'src'+(k.length?' jaune':''),open:k.length?'':null},el('summary',{text:k.length?n+', '+k.length+' à regarder':n+(l.length>1?', toutes en forme':', en forme')}),
+  el('ul',{},...[...l].sort((a,b)=>(a.etat==='vert')-(b.etat==='vert')).map(x=>el('li',{class:x.etat==='vert'?null:'k'},el('a',{href:x.lien,rel:'noopener',text:x.nom}),el('small',{text:x.dit?x.dit.replace(/^./,c=>c.toUpperCase()):x.producteur})))))};
 [...O].sort((a,b)=>RANG[b.etat]-RANG[a.etat]||(a.etat==='gris')-(b.etat==='gris')).forEach(o=>{
  const d=el('dl');o.etiquettes.forEach(e=>d.append(el('dt',{},el('a',{href:e.lien,rel:'noopener',text:e.nom}),el('small',{text:e.pourquoi})),
   e.anomalie?el('dd',{class:'rouge',text:'date introuvable'}):e.nature==='automatique'?el('dd',{class:e.etat},'refait le '+fr(e.date),el('span',{text:e.etat==='rouge'?'le robot est en retard':'mise à jour automatique'})):el('dd',{class:e.etat},'jusqu’au '+fr(e.limite),el('span',{text:reste(e)}))));
  const grave=o.problemes.some(x=>!x.includes('avertissement'));
- $('outils').append(el('li',{},el('span',{class:'tampon '+o.etat},svg(o.etat),MOT[o.etat]),el('div',{},el('h3',{},el('a',{href:o.site||'https://github.com/'+'SandrineAnne/'+o.depot,text:o.nom})),el('p',{class:'sert',text:o.sert}),o.etiquettes.length?d:null,o.problemes.length?el('div',{class:'pb'+(grave?' r':'')},...o.problemes.map(x=>el('p',{text:x}))):null,o.modifie?el('p',{class:'dat',text:'Dernière modification du dépôt : '+fr(o.modifie)}):null)))});
+ $('outils').append(el('li',{},el('span',{class:'tampon '+o.etat},svg(o.etat),MOT[o.etat]),el('div',{},el('h3',{},el('a',{href:o.site||'https://github.com/'+'SandrineAnne/'+o.depot,text:o.nom})),el('p',{class:'sert',text:o.sert}),o.etiquettes.length?d:null,o.problemes.length?el('div',{class:'pb'+(grave?' r':'')},...o.problemes.map(x=>el('p',{text:x}))):null,srcs(o),o.modifie?el('p',{class:'dat',text:'Dernière modification du dépôt : '+fr(o.modifie)}):null)))});
 })();
 </script>
 </body>
