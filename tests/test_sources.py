@@ -35,6 +35,10 @@ def test_fichiers_plats():
         f = {'nom': 'F', 'producteur': 'X', 'genre': 'csv', 'url': U + '/f.csv', 'colonnes': ['Métier', "Lieu d'affectation"]}; tete = f'\ufeff"Métier"{sep}Lieu d\'affectation{sep}Autre\r\n'
         PAGES['/f.csv'] = tete.encode() + b'a' * 3_000_000; assert s.juger(f, {}, J('2027-01-01'))['etat'] == 'vert', sep
     PAGES['/f.csv'] = 'Metier;Lieu\n'.encode(); assert s.juger(f, {'vues': f['colonnes']}, J('2027-01-01'))['etat'] == 'rouge'
+def test_reponse_compressee_sans_l_avoir_demande():
+    import gzip; PAGES[JEU] = gzip.compress(json.dumps(champs('siren', 'montant')).encode()); assert s.juger(ods, {}, J('2027-01-01'))['etat'] == 'vert'
+    PAGES['/g.csv'] = gzip.compress(('Métier;Lieu\n' + ''.join(f'{i};{i * 7919}\n' for i in range(400000))).encode()); assert len(PAGES['/g.csv']) > 65536; assert s.juger({'nom': 'G', 'producteur': 'X', 'genre': 'csv', 'url': U + '/g.csv', 'colonnes': ['Métier', 'Lieu']}, {}, J('2027-01-01'))['etat'] == 'vert'
+    PAGES[JEU] = b'<html>maintenance</html>'; r = s.juger(ods, {}, J('2027-01-01')); assert r['etat'] == 'attente' and 'illisible' in r['dit'], r
 def test_petite_reponse_et_catalogue():
     PAGES['/c.json'] = [{'nom': 'Adon', 'code': '45001'}]; j = {'nom': 'C', 'producteur': 'X', 'genre': 'json', 'url': U + '/c.json', 'colonnes': ['nom', 'code']}; assert s.juger(j, {}, J('2027-01-01'))['etat'] == 'vert'
     PAGES['/k.json'] = [{'identifier': 'DS_A'}, {'identifier': 'DS_B'}]; k = {**j, 'url': U + '/k.json', 'valeurs': 'identifier', 'colonnes': ['DS_A', 'DS_B']}; assert s.juger(k, {}, J('2027-01-01'))['etat'] == 'vert'

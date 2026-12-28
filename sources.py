@@ -7,14 +7,18 @@ Dans sources.json, quatre genres :
   datagouv   fichier dont l'adresse change à chaque parution : retrouvé par son titre dans le jeu de data.gouv.fr
   json       une petite réponse d'exemple : les noms du premier élément (ou, avec « valeurs », la liste des identifiants attendus)
 Règle : les colonnes vues sont retenues d'un jour à l'autre (etat.json). Une colonne qui disparaît est nommée le jour même. Une source muette ne donne l'alerte que le deuxième jour. Le premier, elle est comptée à part : ni bonne, ni mauvaise."""
-import concurrent.futures, csv, datetime as dt, io, json, re, time, urllib.parse, urllib.request
+import concurrent.futures, csv, datetime as dt, io, json, re, time, urllib.request, zlib
 UA = {'User-Agent': 'fraicheur-des-outils (github.com/SandrineAnne/fraicheur-des-outils)', 'Accept-Encoding': 'identity'}
 PAUSES = (4, 12)  # deux nouveaux essais avant de dire qu'une source ne répond pas
+
+def deplier(b):
+    """Certains portails compressent leur réponse même quand on demande l'inverse. Un début de fichier compressé se lit aussi."""
+    return zlib.decompressobj(47).decompress(b) if b[:2] == b'\x1f\x8b' else b
 
 def prendre(url, debut=None):
     for k in range(len(PAUSES) + 1):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={**UA, **({'Range': f'bytes=0-{debut - 1}'} if debut else {})}), timeout=60) as r: return r.read(debut) if debut else r.read()
+            with urllib.request.urlopen(urllib.request.Request(url, headers={**UA, **({'Range': f'bytes=0-{debut - 1}'} if debut else {})}), timeout=60) as r: return deplier(r.read(debut) if debut else r.read())
         except Exception as e:
             if k == len(PAUSES) or getattr(e, 'code', 500) in (400, 401, 403, 404, 410): raise
             time.sleep(PAUSES[k])
@@ -52,7 +56,7 @@ def juger(s, avant, jour, lu=None):
     if isinstance(e, LookupError): return {**r, 'etat': 'rouge', 'dit': str(e) if not isinstance(e, KeyError) else f'la réponse a changé de forme ({e} introuvable)', 'vues': vues}
     if isinstance(e, Exception):
         depuis = avant.get('muette') or jour.isoformat(); n = (jour - dt.date.fromisoformat(depuis)).days + 1; perdue = getattr(e, 'code', 0) in (404, 410)
-        motif = 'adresse introuvable' if perdue else 'accès refusé' if getattr(e, 'code', 0) in (401, 403) else f'erreur {e.code}' if hasattr(e, 'code') else 'trop lente ou injoignable'
+        motif = 'adresse introuvable' if perdue else 'accès refusé' if getattr(e, 'code', 0) in (401, 403) else f'erreur {e.code}' if hasattr(e, 'code') else 'réponse illisible' if isinstance(e, ValueError) else 'trop lente ou injoignable'
         return {**r, 'vues': vues, 'muette': depuis, 'detail': f'{type(e).__name__} : {e}'[:160], **({'etat': 'rouge' if perdue else 'jaune', 'dit': f'ne répond pas depuis {n} jours : {motif}'} if n > 1 else {'etat': 'attente', 'dit': f'n’a pas répondu aujourd’hui : {motif}'})}
     lues = s['colonnes']; perdues = [c for c in lues if c in vues and c not in presentes]; jamais = [c for c in lues if c not in vues and c not in presentes]; r['vues'] = [c for c in lues if c in presentes or c in vues]
     if perdues: return {**r, 'etat': 'rouge', 'dit': 'a changé de forme, introuvable : ' + ', '.join(perdues)}
