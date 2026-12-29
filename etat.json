@@ -1,5 +1,5 @@
 {
- "jour": "2026-12-28",
+ "jour": "2026-12-29",
  "outils": [
   {
    "nom": "Achat juste",
@@ -148,7 +148,7 @@
      ]
     }
    ],
-   "modifie": "2026-12-28",
+   "modifie": "2026-12-29",
    "etiquettes": [
     {
      "id": "seuils",
@@ -198,35 +198,35 @@
      "page": "Achat-juste.html",
      "passages": [
       {
-       "jour": "2026-12-28",
+       "jour": "2026-12-29",
        "erreurs": [],
        "prevenu": true,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2027-03-29",
+       "jour": "2027-03-30",
        "erreurs": [],
        "prevenu": true,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2027-06-28",
+       "jour": "2027-06-29",
        "erreurs": [],
        "prevenu": true,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2027-12-28",
+       "jour": "2027-12-29",
        "erreurs": [],
        "prevenu": true,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2028-12-27",
+       "jour": "2028-12-28",
        "erreurs": [],
        "prevenu": true,
        "perime": true,
@@ -323,35 +323,35 @@
      "page": "index.html",
      "passages": [
       {
-       "jour": "2026-12-28",
+       "jour": "2026-12-29",
        "erreurs": [],
        "prevenu": false,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2027-03-29",
+       "jour": "2027-03-30",
        "erreurs": [],
        "prevenu": false,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2027-06-28",
+       "jour": "2027-06-29",
        "erreurs": [],
        "prevenu": false,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2027-12-28",
+       "jour": "2027-12-29",
        "erreurs": [],
        "prevenu": false,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2028-12-27",
+       "jour": "2028-12-28",
        "erreurs": [],
        "prevenu": false,
        "perime": false,
@@ -363,35 +363,35 @@
      "page": "departements.html",
      "passages": [
       {
-       "jour": "2026-12-28",
+       "jour": "2026-12-29",
        "erreurs": [],
        "prevenu": false,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2027-03-29",
+       "jour": "2027-03-30",
        "erreurs": [],
        "prevenu": true,
        "perime": true,
        "muet": false
       },
       {
-       "jour": "2027-06-28",
+       "jour": "2027-06-29",
        "erreurs": [],
        "prevenu": true,
        "perime": true,
        "muet": false
       },
       {
-       "jour": "2027-12-28",
+       "jour": "2027-12-29",
        "erreurs": [],
        "prevenu": true,
        "perime": true,
        "muet": false
       },
       {
-       "jour": "2028-12-27",
+       "jour": "2028-12-28",
        "erreurs": [],
        "prevenu": true,
        "perime": true,
@@ -403,35 +403,35 @@
      "page": "communes-intercommunalites.html",
      "passages": [
       {
-       "jour": "2026-12-28",
+       "jour": "2026-12-29",
        "erreurs": [],
        "prevenu": false,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2027-03-29",
+       "jour": "2027-03-30",
        "erreurs": [],
        "prevenu": true,
        "perime": true,
        "muet": false
       },
       {
-       "jour": "2027-06-28",
+       "jour": "2027-06-29",
        "erreurs": [],
        "prevenu": true,
        "perime": true,
        "muet": false
       },
       {
-       "jour": "2027-12-28",
+       "jour": "2027-12-29",
        "erreurs": [],
        "prevenu": true,
        "perime": true,
        "muet": false
       },
       {
-       "jour": "2028-12-27",
+       "jour": "2028-12-28",
        "erreurs": [],
        "prevenu": true,
        "perime": true,
@@ -717,35 +717,35 @@
      "page": "index.html",
      "passages": [
       {
-       "jour": "2026-12-28",
+       "jour": "2026-12-29",
        "erreurs": [],
        "prevenu": false,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2027-03-29",
+       "jour": "2027-03-30",
        "erreurs": [],
        "prevenu": false,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2027-06-28",
+       "jour": "2027-06-29",
        "erreurs": [],
        "prevenu": false,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2027-12-28",
+       "jour": "2027-12-29",
        "erreurs": [],
        "prevenu": false,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2028-12-27",
+       "jour": "2028-12-28",
        "erreurs": [],
        "prevenu": true,
        "perime": true,
@@ -757,35 +757,35 @@
      "page": "departements/abs-45-loiret.html",
      "passages": [
       {
-       "jour": "2026-12-28",
+       "jour": "2026-12-29",
        "erreurs": [],
        "prevenu": false,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2027-03-29",
+       "jour": "2027-03-30",
        "erreurs": [],
        "prevenu": false,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2027-06-28",
+       "jour": "2027-06-29",
        "erreurs": [],
        "prevenu": false,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2027-12-28",
+       "jour": "2027-12-29",
        "erreurs": [],
        "prevenu": false,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2028-12-27",
+       "jour": "2028-12-28",
        "erreurs": [],
        "prevenu": true,
        "perime": true,
@@ -966,35 +966,35 @@
      "page": "index.html",
      "passages": [
       {
-       "jour": "2026-12-28",
+       "jour": "2026-12-29",
        "erreurs": [],
        "prevenu": false,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2027-03-29",
+       "jour": "2027-03-30",
        "erreurs": [],
        "prevenu": true,
        "perime": true,
        "muet": false
       },
       {
-       "jour": "2027-06-28",
+       "jour": "2027-06-29",
        "erreurs": [],
        "prevenu": true,
        "perime": true,
        "muet": false
       },
       {
-       "jour": "2027-12-28",
+       "jour": "2027-12-29",
        "erreurs": [],
        "prevenu": true,
        "perime": true,
        "muet": false
       },
       {
-       "jour": "2028-12-27",
+       "jour": "2028-12-28",
        "erreurs": [],
        "prevenu": true,
        "perime": true,
@@ -1006,35 +1006,35 @@
      "page": "decouvrir.html",
      "passages": [
       {
-       "jour": "2026-12-28",
+       "jour": "2026-12-29",
        "erreurs": [],
        "prevenu": false,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2027-03-29",
+       "jour": "2027-03-30",
        "erreurs": [],
        "prevenu": false,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2027-06-28",
+       "jour": "2027-06-29",
        "erreurs": [],
        "prevenu": false,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2027-12-28",
+       "jour": "2027-12-29",
        "erreurs": [],
        "prevenu": false,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2028-12-27",
+       "jour": "2028-12-28",
        "erreurs": [],
        "prevenu": false,
        "perime": false,
@@ -1052,7 +1052,7 @@
    "site": "https://sandrineanne.github.io/vivre-pays-giennois/",
    "problemes": [],
    "sources": [],
-   "modifie": "2026-12-28",
+   "modifie": "2026-12-29",
    "etiquettes": [
     {
      "id": "sources",
@@ -1060,8 +1060,8 @@
      "nature": "automatique",
      "pourquoi": "Relues chaque jour par un robot. Choix : quatre jours de marge.",
      "lien": "https://github.com/SandrineAnne/vivre-pays-giennois/blob/main/GUIDE-GESTIONNAIRE.md",
-     "date": "2026-12-27",
-     "limite": "2026-12-31",
+     "date": "2026-12-29",
+     "limite": "2027-01-02",
      "alerte": 0,
      "etat": "vert"
     }
@@ -1071,35 +1071,35 @@
      "page": "index.html",
      "passages": [
       {
-       "jour": "2026-12-28",
+       "jour": "2026-12-29",
        "erreurs": [],
        "prevenu": false,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2027-03-29",
+       "jour": "2027-03-30",
        "erreurs": [],
        "prevenu": true,
        "perime": true,
        "muet": false
       },
       {
-       "jour": "2027-06-28",
+       "jour": "2027-06-29",
        "erreurs": [],
        "prevenu": true,
        "perime": true,
        "muet": false
       },
       {
-       "jour": "2027-12-28",
+       "jour": "2027-12-29",
        "erreurs": [],
        "prevenu": true,
        "perime": true,
        "muet": false
       },
       {
-       "jour": "2028-12-27",
+       "jour": "2028-12-28",
        "erreurs": [],
        "prevenu": true,
        "perime": true,
@@ -1117,7 +1117,7 @@
    "site": "https://sandrineanne.github.io/vivre-dans-les-loges/",
    "problemes": [],
    "sources": [],
-   "modifie": "2026-12-28",
+   "modifie": "2026-12-29",
    "etiquettes": [
     {
      "id": "sources",
@@ -1125,8 +1125,8 @@
      "nature": "automatique",
      "pourquoi": "Relues chaque jour par un robot. Choix : quatre jours de marge.",
      "lien": "https://github.com/SandrineAnne/vivre-dans-les-loges",
-     "date": "2026-12-27",
-     "limite": "2026-12-31",
+     "date": "2026-12-29",
+     "limite": "2027-01-02",
      "alerte": 0,
      "etat": "vert"
     }
@@ -1136,35 +1136,35 @@
      "page": "index.html",
      "passages": [
       {
-       "jour": "2026-12-28",
+       "jour": "2026-12-29",
        "erreurs": [],
        "prevenu": false,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2027-03-29",
+       "jour": "2027-03-30",
        "erreurs": [],
        "prevenu": true,
        "perime": true,
        "muet": false
       },
       {
-       "jour": "2027-06-28",
+       "jour": "2027-06-29",
        "erreurs": [],
        "prevenu": true,
        "perime": true,
        "muet": false
       },
       {
-       "jour": "2027-12-28",
+       "jour": "2027-12-29",
        "erreurs": [],
        "prevenu": true,
        "perime": true,
        "muet": false
       },
       {
-       "jour": "2028-12-27",
+       "jour": "2028-12-28",
        "erreurs": [],
        "prevenu": true,
        "perime": true,
@@ -1378,35 +1378,35 @@
      "page": "index.html",
      "passages": [
       {
-       "jour": "2026-12-28",
+       "jour": "2026-12-29",
        "erreurs": [],
        "prevenu": false,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2027-03-29",
+       "jour": "2027-03-30",
        "erreurs": [],
        "prevenu": false,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2027-06-28",
+       "jour": "2027-06-29",
        "erreurs": [],
        "prevenu": true,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2027-12-28",
+       "jour": "2027-12-29",
        "erreurs": [],
        "prevenu": true,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2028-12-27",
+       "jour": "2028-12-28",
        "erreurs": [],
        "prevenu": true,
        "perime": true,
@@ -1445,7 +1445,7 @@
      ]
     }
    ],
-   "modifie": "2026-12-28",
+   "modifie": "2026-12-29",
    "etiquettes": [
     {
      "id": "regles",
@@ -1495,35 +1495,35 @@
      "page": "index.html",
      "passages": [
       {
-       "jour": "2026-12-28",
+       "jour": "2026-12-29",
        "erreurs": [],
        "prevenu": false,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2027-03-29",
+       "jour": "2027-03-30",
        "erreurs": [],
        "prevenu": false,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2027-06-28",
+       "jour": "2027-06-29",
        "erreurs": [],
        "prevenu": false,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2027-12-28",
+       "jour": "2027-12-29",
        "erreurs": [],
        "prevenu": true,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2028-12-27",
+       "jour": "2028-12-28",
        "erreurs": [],
        "prevenu": true,
        "perime": true,
@@ -1535,35 +1535,35 @@
      "page": "a-jour/index.html",
      "passages": [
       {
-       "jour": "2026-12-28",
+       "jour": "2026-12-29",
        "erreurs": [],
        "prevenu": false,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2027-03-29",
+       "jour": "2027-03-30",
        "erreurs": [],
        "prevenu": false,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2027-06-28",
+       "jour": "2027-06-29",
        "erreurs": [],
        "prevenu": false,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2027-12-28",
+       "jour": "2027-12-29",
        "erreurs": [],
        "prevenu": true,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2028-12-27",
+       "jour": "2028-12-28",
        "erreurs": [],
        "prevenu": true,
        "perime": true,
@@ -1575,35 +1575,35 @@
      "page": "centre/index.html",
      "passages": [
       {
-       "jour": "2026-12-28",
+       "jour": "2026-12-29",
        "erreurs": [],
        "prevenu": false,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2027-03-29",
+       "jour": "2027-03-30",
        "erreurs": [],
        "prevenu": true,
        "perime": true,
        "muet": false
       },
       {
-       "jour": "2027-06-28",
+       "jour": "2027-06-29",
        "erreurs": [],
        "prevenu": true,
        "perime": true,
        "muet": false
       },
       {
-       "jour": "2027-12-28",
+       "jour": "2027-12-29",
        "erreurs": [],
        "prevenu": true,
        "perime": true,
        "muet": false
       },
       {
-       "jour": "2028-12-27",
+       "jour": "2028-12-28",
        "erreurs": [],
        "prevenu": true,
        "perime": true,
@@ -1640,35 +1640,35 @@
      "page": "index.html",
      "passages": [
       {
-       "jour": "2026-12-28",
+       "jour": "2026-12-29",
        "erreurs": [],
        "prevenu": false,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2027-03-29",
+       "jour": "2027-03-30",
        "erreurs": [],
        "prevenu": false,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2027-06-28",
+       "jour": "2027-06-29",
        "erreurs": [],
        "prevenu": false,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2027-12-28",
+       "jour": "2027-12-29",
        "erreurs": [],
        "prevenu": true,
        "perime": true,
        "muet": false
       },
       {
-       "jour": "2028-12-27",
+       "jour": "2028-12-28",
        "erreurs": [],
        "prevenu": true,
        "perime": true,
@@ -1888,35 +1888,35 @@
      "page": "Les-cles-de-la-salle.html",
      "passages": [
       {
-       "jour": "2026-12-28",
+       "jour": "2026-12-29",
        "erreurs": [],
        "prevenu": false,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2027-03-29",
+       "jour": "2027-03-30",
        "erreurs": [],
        "prevenu": false,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2027-06-28",
+       "jour": "2027-06-29",
        "erreurs": [],
        "prevenu": false,
        "perime": false,
        "muet": false
       },
       {
-       "jour": "2027-12-28",
+       "jour": "2027-12-29",
        "erreurs": [],
        "prevenu": true,
        "perime": true,
        "muet": false
       },
       {
-       "jour": "2028-12-27",
+       "jour": "2028-12-28",
        "erreurs": [],
        "prevenu": true,
        "perime": true,
@@ -1934,7 +1934,7 @@
    "site": "",
    "problemes": [],
    "sources": [],
-   "modifie": "2026-12-28",
+   "modifie": "2026-12-29",
    "etiquettes": [],
    "pages": [],
    "etat": "gris"
