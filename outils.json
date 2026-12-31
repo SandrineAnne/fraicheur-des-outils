@@ -81,6 +81,14 @@
    "pages": [ { "page": "Les-cles-de-la-salle.html", "avertit": { "etiquette": "textes", "motif": "n’ont pas été relus depuis" } } ]
   },
   { "nom": "Vivre dans un territoire", "sert": "La méthode pour refaire le site ailleurs", "depot": "vivre-dans-un-territoire", "etiquettes": [], "pages": [] },
+  {
+   "nom": "Au beau fixe", "sert": "Ce qui rend chaque commune fière", "depot": "au-beau-fixe", "site": "https://sandrineanne.github.io/au-beau-fixe/",
+   "preparer": ["python3", "assembler.py"], "dossier": "site",
+   "etiquettes": [
+    { "id": "donnees", "nom": "Données publiques des communes, France entière", "nature": "annuel", "date": { "fichier": "SOURCES.md", "motif": "Données réunies le (\\d{1,2}(?:er)? \\w+ \\d{4})" }, "delai": 365, "pourquoi": "Choix : une reprise par an, en décembre. Rien ne se refait tout seul, et chaque fait affiche déjà son année.", "lien": "https://github.com/SandrineAnne/au-beau-fixe/blob/main/methode/LISEZ-MOI.md" }
+   ],
+   "pages": [ { "page": "index.html" }, { "page": "au-beau-fixe.html" }, { "page": "presentation.html" } ]
+  },
   { "nom": "Construire une base Grist avec une IA", "sert": "La méthode et ses modèles", "depot": "Construire-base-Grist-avec-un-LLM",
    "etiquettes": [
     { "id": "temps", "nom": "Règles du temps de travail, base « Planning en temps annualisé »", "nature": "droit", "date": { "fichier": "construire-base-grist/assets/bases-types/planning-annualise.json", "motif": "\"Relu_le\": \"(\\d{4}-\\d{2}-\\d{2})\"" }, "delai": 365, "pourquoi": "Règle de la base : une relecture par an. Les mêmes textes que Planning 1607 : relire les deux ensemble. Passé ce délai, « Entretenir la base » le dit aussi.", "lien": "https://github.com/SandrineAnne/Construire-base-Grist-avec-un-LLM/tree/main/bases/planning-annualise" }
